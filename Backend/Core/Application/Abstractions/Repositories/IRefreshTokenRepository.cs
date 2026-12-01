@@ -8,6 +8,8 @@ public interface IRefreshTokenRepository
 
     Task<RefreshToken?> GetByHashAsync(string tokenHash, CancellationToken cancellationToken);
 
+    Task<Guid?> GetFamilyIdByHashAsync(string tokenHash, CancellationToken cancellationToken);
+
     Task RevokeFamilyAsync(
         Guid familyId,
         DateTime revokedAt,

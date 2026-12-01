@@ -25,6 +25,14 @@ internal sealed class RefreshTokenRepository : IRefreshTokenRepository
             .FirstOrDefaultAsync(token => token.TokenHash == tokenHash, cancellationToken);
     }
 
+    public async Task<Guid?> GetFamilyIdByHashAsync(string tokenHash, CancellationToken cancellationToken)
+    {
+        return await _context.RefreshTokens
+            .Where(t => t.TokenHash == tokenHash)
+            .Select(t => t.FamilyId)
+            .FirstOrDefaultAsync(cancellationToken);
+    }
+
     public async Task RevokeFamilyAsync(
         Guid familyId,
         DateTime now,

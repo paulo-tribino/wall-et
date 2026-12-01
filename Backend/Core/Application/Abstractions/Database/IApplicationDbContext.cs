@@ -10,6 +10,4 @@ public interface IApplicationDbContext
     DbSet<RefreshToken> RefreshTokens { get; set; }
 
     Task<bool> CanConnectAsync(CancellationToken cancellationToken);
-
-    Task<int> SaveChangesAsync(CancellationToken cancellationToken);
 }

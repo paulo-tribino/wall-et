@@ -13,14 +13,8 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddPersistence(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseNpgsql(configuration.GetConnectionString("DefaultConnection")));
-
-        services.AddScoped<IApplicationDbContext, ApplicationDbContext>();
-
-        services.AddTransient<IUnitOfWork, UnitOfWork>();
-
         services
+            .AddDatabase(configuration)
             .AddHealthCheck()
             .AddRepositories()
             .AddViews();
@@ -28,24 +22,37 @@ public static class DependencyInjection
         return services;
     }
 
+    private static IServiceCollection AddDatabase(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddDbContext<ApplicationDbContext>(options =>
+            options.UseNpgsql(configuration.GetConnectionString("DefaultConnection")));
+
+        services.AddScoped<IApplicationDbContext>(sp => sp.GetRequiredService<ApplicationDbContext>());
+
+        return services;
+    }
+
     private static IServiceCollection AddRepositories(this IServiceCollection services)
     {
-        services.AddScoped<IUserRepository, UserRepository>();
-        services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
+        // Must be Scoped so repositories, transactions, and advisory locks share the same DbContext connection and change tracker per request.
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+        services.AddTransient<IUserRepository, UserRepository>();
+        services.AddTransient<IRefreshTokenRepository, RefreshTokenRepository>();
 
         return services;
     }
 
     private static IServiceCollection AddViews(this IServiceCollection services)
     {
-        services.AddScoped<IUserView, UserView>();
+        services.AddTransient<IUserView, UserView>();
 
         return services;
     }
 
     private static IServiceCollection AddHealthCheck(this IServiceCollection services)
     {
-        services.AddScoped<IDatabaseHealthChecker, DatabaseHealthChecker>();
+        services.AddTransient<IDatabaseHealthChecker, DatabaseHealthChecker>();
 
         return services;
     }

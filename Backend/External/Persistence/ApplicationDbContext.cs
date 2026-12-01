@@ -18,6 +18,12 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.HasCollation(
+            "case_insensitive",
+            locale: "und-u-ks-level2",
+            provider: "icu",
+            deterministic: false);
+
         modelBuilder.ApplyConfigurationsFromAssembly(PersistanceAssembly.Assembly);
     }
 
