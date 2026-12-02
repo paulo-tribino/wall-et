@@ -1,5 +1,5 @@
-﻿using Application.Abstractions.Hashers;
-using System.Security.Cryptography;
+﻿using System.Security.Cryptography;
+using Application.Abstractions.Hashers;
 
 namespace Infrastructure.Hashers;
 

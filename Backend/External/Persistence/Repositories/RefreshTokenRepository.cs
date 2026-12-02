@@ -29,7 +29,7 @@ internal sealed class RefreshTokenRepository : IRefreshTokenRepository
     {
         return await _context.RefreshTokens
             .Where(t => t.TokenHash == tokenHash)
-            .Select(t => t.FamilyId)
+            .Select(t => (Guid?)t.FamilyId)
             .FirstOrDefaultAsync(cancellationToken);
     }
 

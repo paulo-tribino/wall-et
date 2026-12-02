@@ -1,5 +1,5 @@
-using SharedKernel;
 using Domain.Errors;
+using SharedKernel;
 
 namespace Domain.Entities;
 

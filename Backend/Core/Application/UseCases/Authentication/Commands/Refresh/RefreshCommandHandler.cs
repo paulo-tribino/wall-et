@@ -16,8 +16,6 @@ internal sealed class RefreshCommandHandler : ICommandHandler<RefreshCommand, Au
     private readonly IJwtProvider _jwtProvider;
     private readonly IUserRepository _userRepository;
 
-    private const string TransactionLockKeyPrefix = "refresh-family:";
-
     public RefreshCommandHandler(
         IRefreshTokenRepository refreshTokenRepository,
         IRefreshTokenProvider refreshTokenProvider,
@@ -45,7 +43,7 @@ internal sealed class RefreshCommandHandler : ICommandHandler<RefreshCommand, Au
         }
 
         await using (var transaction = await _unitOfWork.BeginLockedTransactionAsync(
-                         $"{TransactionLockKeyPrefix}{familyId.Value:N}",
+                         RefreshTokenFamilyLock.GetKey(familyId.Value),
                          cancellationToken))
         {
             var currentToken = await _refreshTokenRepository.GetByHashAsync(tokenHash, cancellationToken);

@@ -1,8 +1,8 @@
-﻿using Infrastructure.Configurations;
+﻿using System.Text;
+using Infrastructure.Configurations;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
-using System.Text;
 
 namespace Infrastructure.Authentication
 {
