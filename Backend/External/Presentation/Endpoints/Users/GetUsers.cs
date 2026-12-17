@@ -19,6 +19,7 @@ internal sealed class GetUsers : IEndpoint
             .WithSummary("Get a paged list of users")
             .WithDescription("Returns a paginated list of users. Defaults to page 1 with 20 items per page.")
             .Produces<PagedList<UserDto>>(StatusCodes.Status200OK)
+            .Produces(StatusCodes.Status400BadRequest)
             .AllowAnonymous();
     }
 

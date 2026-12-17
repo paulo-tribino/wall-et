@@ -16,6 +16,16 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
 
     public DbSet<RefreshToken> RefreshTokens { get; set; }
 
+    public DbSet<Ledger> Ledgers { get; set; }
+
+    public DbSet<LedgerMember> LedgerMembers { get; set; }
+
+    public DbSet<Category> Categories { get; set; }
+
+    public DbSet<Transaction> Transactions { get; set; }
+
+    public DbSet<LedgerMovement> LedgerMovements { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasCollation(
