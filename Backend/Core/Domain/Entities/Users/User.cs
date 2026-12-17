@@ -1,6 +1,6 @@
 ﻿using SharedKernel;
 
-namespace Domain.Entities;
+namespace Domain.Entities.Users;
 
 public sealed class User : Entity
 {

@@ -1,5 +1,5 @@
 using Application.Dtos;
-using Domain.Entities;
+using Domain.Entities.Users;
 
 namespace Application.UnitTests.Users;
 

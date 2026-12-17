@@ -1,6 +1,6 @@
 using Domain.Constants;
-using Domain.Entities;
-using Domain.Errors;
+using Domain.Entities.Transactions;
+using Domain.Errors.Transactions;
 
 namespace Domain.UnitTests.Transactions;
 

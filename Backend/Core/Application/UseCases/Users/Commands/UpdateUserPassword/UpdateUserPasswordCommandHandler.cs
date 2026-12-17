@@ -2,7 +2,7 @@ using Application.Abstractions.Database;
 using Application.Abstractions.Hashers;
 using Application.Abstractions.Messaging;
 using Application.Abstractions.Repositories;
-using Domain.Errors;
+using Domain.Errors.Users;
 using SharedKernel;
 
 namespace Application.UseCases.Users.Commands.UpdateUserPassword;

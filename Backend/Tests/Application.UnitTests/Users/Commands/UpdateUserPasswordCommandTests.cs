@@ -2,8 +2,8 @@ using Application.Abstractions.Database;
 using Application.Abstractions.Hashers;
 using Application.Abstractions.Repositories;
 using Application.UseCases.Users.Commands.UpdateUserPassword;
-using Domain.Entities;
-using Domain.Errors;
+using Domain.Entities.Users;
+using Domain.Errors.Users;
 using NSubstitute;
 
 namespace Application.UnitTests.Users.Commands;

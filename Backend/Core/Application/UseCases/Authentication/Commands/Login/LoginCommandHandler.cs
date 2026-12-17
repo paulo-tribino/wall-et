@@ -5,7 +5,7 @@ using Application.Abstractions.Messaging;
 using Application.Abstractions.Repositories;
 using Application.Dtos;
 using Application.Errors;
-using Domain.Entities;
+using Domain.Entities.Authentication;
 using SharedKernel;
 
 namespace Application.UseCases.Authentication.Commands.Login;

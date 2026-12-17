@@ -1,7 +1,7 @@
-using Domain.Errors;
+using Domain.Errors.Authentication;
 using SharedKernel;
 
-namespace Domain.Entities;
+namespace Domain.Entities.Authentication;
 
 public sealed class RefreshToken
 {

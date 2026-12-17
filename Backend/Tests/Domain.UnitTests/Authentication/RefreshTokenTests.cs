@@ -1,5 +1,5 @@
-using Domain.Entities;
-using Domain.Errors;
+using Domain.Entities.Authentication;
+using Domain.Errors.Authentication;
 
 namespace Domain.UnitTests.Authentication;
 

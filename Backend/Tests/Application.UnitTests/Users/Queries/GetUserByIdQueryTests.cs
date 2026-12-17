@@ -1,7 +1,7 @@
 using Application.Abstractions.Views;
 using Application.Dtos;
 using Application.UseCases.Users.Queries.GetUserById;
-using Domain.Errors;
+using Domain.Errors.Users;
 using NSubstitute;
 
 namespace Application.UnitTests.Users.Queries;

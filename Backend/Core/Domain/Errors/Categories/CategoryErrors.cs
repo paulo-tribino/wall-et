@@ -1,6 +1,6 @@
 using SharedKernel;
 
-namespace Domain.Errors;
+namespace Domain.Errors.Categories;
 
 public static class CategoryErrors
 {

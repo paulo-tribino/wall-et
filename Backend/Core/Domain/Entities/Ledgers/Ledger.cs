@@ -1,8 +1,8 @@
 using Domain.Constants;
-using Domain.Errors;
+using Domain.Errors.Ledgers;
 using SharedKernel;
 
-namespace Domain.Entities;
+namespace Domain.Entities.Ledgers;
 
 public sealed class Ledger : Entity
 {

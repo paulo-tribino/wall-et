@@ -1,7 +1,7 @@
 ﻿using Application.Abstractions.Database;
 using Application.Abstractions.Repositories;
 using Application.UseCases.Users.Commands.DeleteUser;
-using Domain.Entities;
+using Domain.Entities.Users;
 using NSubstitute;
 
 namespace Application.UnitTests.Users.Commands;

@@ -1,8 +1,8 @@
 using Domain.Enums;
-using Domain.Errors;
+using Domain.Errors.Goals;
 using SharedKernel;
 
-namespace Domain.Entities;
+namespace Domain.Entities.Goals;
 
 public sealed class GoalMovement : Entity
 {

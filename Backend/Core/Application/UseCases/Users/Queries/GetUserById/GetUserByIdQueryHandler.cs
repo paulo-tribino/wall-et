@@ -1,7 +1,7 @@
 using Application.Abstractions.Messaging;
 using Application.Abstractions.Views;
 using Application.Dtos;
-using Domain.Errors;
+using Domain.Errors.Users;
 using SharedKernel;
 
 namespace Application.UseCases.Users.Queries.GetUserById;

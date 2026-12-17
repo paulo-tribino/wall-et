@@ -1,6 +1,6 @@
 using Domain.Constants;
-using Domain.Entities;
-using Domain.Errors;
+using Domain.Entities.Ledgers;
+using Domain.Errors.Ledgers;
 
 namespace Domain.UnitTests.Ledgers;
 

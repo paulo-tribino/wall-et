@@ -1,5 +1,6 @@
 using Domain.Constants;
-using Domain.Entities;
+using Domain.Entities.Goals;
+using Domain.Entities.Ledgers;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Persistence.Constants;

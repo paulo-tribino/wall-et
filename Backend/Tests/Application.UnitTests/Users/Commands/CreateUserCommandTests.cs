@@ -2,8 +2,8 @@
 using Application.Abstractions.Hashers;
 using Application.Abstractions.Repositories;
 using Application.UseCases.Users.Commands.CreateUser;
-using Domain.Entities;
-using Domain.Errors;
+using Domain.Entities.Users;
+using Domain.Errors.Users;
 using NSubstitute;
 
 namespace Application.UnitTests.Users.Commands;

@@ -2,7 +2,7 @@
 using System.Security.Claims;
 using System.Text;
 using Application.Abstractions.Authentication;
-using Domain.Entities;
+using Domain.Entities.Users;
 using Infrastructure.Configurations;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;

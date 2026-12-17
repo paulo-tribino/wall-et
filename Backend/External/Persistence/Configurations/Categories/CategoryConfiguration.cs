@@ -1,4 +1,5 @@
-using Domain.Entities;
+using Domain.Entities.Categories;
+using Domain.Entities.Ledgers;
 using Domain.Constants;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;

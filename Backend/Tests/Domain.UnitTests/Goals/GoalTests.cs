@@ -1,6 +1,6 @@
 using Domain.Constants;
-using Domain.Entities;
-using Domain.Errors;
+using Domain.Entities.Goals;
+using Domain.Errors.Goals;
 
 namespace Domain.UnitTests.Goals;
 

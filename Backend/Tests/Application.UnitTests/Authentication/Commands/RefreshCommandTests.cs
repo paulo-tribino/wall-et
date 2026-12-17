@@ -3,7 +3,8 @@ using Application.Abstractions.Database;
 using Application.Abstractions.Repositories;
 using Application.UseCases.Authentication;
 using Application.UseCases.Authentication.Commands.Refresh;
-using Domain.Entities;
+using Domain.Entities.Authentication;
+using Domain.Entities.Users;
 using NSubstitute;
 
 namespace Application.UnitTests.Authentication.Commands;

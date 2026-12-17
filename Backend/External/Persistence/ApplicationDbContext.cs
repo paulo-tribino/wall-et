@@ -1,5 +1,10 @@
 ﻿using Application.Abstractions.Database;
-using Domain.Entities;
+using Domain.Entities.Authentication;
+using Domain.Entities.Categories;
+using Domain.Entities.Goals;
+using Domain.Entities.Ledgers;
+using Domain.Entities.Transactions;
+using Domain.Entities.Users;
 using Microsoft.EntityFrameworkCore;
 using Persistence.DI;
 

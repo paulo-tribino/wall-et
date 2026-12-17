@@ -1,6 +1,6 @@
 using Application.Abstractions.Database;
 using Application.Abstractions.Repositories;
-using Domain.Entities;
+using Domain.Entities.Authentication;
 using Microsoft.EntityFrameworkCore;
 
 namespace Persistence.Repositories;

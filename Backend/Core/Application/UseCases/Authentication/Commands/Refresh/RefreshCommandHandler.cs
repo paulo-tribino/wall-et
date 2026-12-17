@@ -3,7 +3,7 @@ using Application.Abstractions.Database;
 using Application.Abstractions.Messaging;
 using Application.Abstractions.Repositories;
 using Application.Dtos;
-using Domain.Errors;
+using Domain.Errors.Authentication;
 using SharedKernel;
 
 namespace Application.UseCases.Authentication.Commands.Refresh;

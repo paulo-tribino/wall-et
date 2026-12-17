@@ -1,8 +1,8 @@
 using Domain.Constants;
-using Domain.Errors;
+using Domain.Errors.Categories;
 using SharedKernel;
 
-namespace Domain.Entities;
+namespace Domain.Entities.Categories;
 
 public sealed class Category : Entity
 {

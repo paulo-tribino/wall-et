@@ -1,8 +1,8 @@
 using Domain.Constants;
-using Domain.Errors;
+using Domain.Errors.Transactions;
 using SharedKernel;
 
-namespace Domain.Entities;
+namespace Domain.Entities.Transactions;
 
 public sealed class Transaction : Entity
 {

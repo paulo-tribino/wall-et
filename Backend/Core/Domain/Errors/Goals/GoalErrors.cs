@@ -1,6 +1,6 @@
 using SharedKernel;
 
-namespace Domain.Errors;
+namespace Domain.Errors.Goals;
 
 public static class GoalErrors
 {

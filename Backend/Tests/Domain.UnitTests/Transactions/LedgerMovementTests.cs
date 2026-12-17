@@ -1,6 +1,7 @@
-using Domain.Entities;
+using Domain.Entities.Ledgers;
+using Domain.Entities.Transactions;
 using Domain.Enums;
-using Domain.Errors;
+using Domain.Errors.Ledgers;
 
 namespace Domain.UnitTests.Transactions;
 

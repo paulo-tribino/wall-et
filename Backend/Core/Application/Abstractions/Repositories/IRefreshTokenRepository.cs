@@ -1,4 +1,4 @@
-using Domain.Entities;
+using Domain.Entities.Authentication;
 
 namespace Application.Abstractions.Repositories;
 

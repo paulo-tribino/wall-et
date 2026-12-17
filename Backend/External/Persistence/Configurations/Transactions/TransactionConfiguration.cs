@@ -1,4 +1,4 @@
-using Domain.Entities;
+using Domain.Entities.Transactions;
 using Domain.Constants;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;

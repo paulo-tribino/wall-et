@@ -1,8 +1,8 @@
 using Domain.Enums;
-using Domain.Errors;
+using Domain.Errors.Ledgers;
 using SharedKernel;
 
-namespace Domain.Entities;
+namespace Domain.Entities.Ledgers;
 
 public sealed class LedgerMovement : Entity
 {

@@ -1,4 +1,6 @@
-using Domain.Entities;
+using Domain.Entities.Categories;
+using Domain.Entities.Ledgers;
+using Domain.Entities.Transactions;
 using Domain.Enums;
 using SharedKernel;
 

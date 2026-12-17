@@ -1,6 +1,6 @@
 using SharedKernel;
 
-namespace Domain.Errors;
+namespace Domain.Errors.Authentication;
 
 public static class RefreshTokenErrors
 {

@@ -28,7 +28,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
         NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-        modelBuilder.Entity("Domain.Entities.Category", b =>
+        modelBuilder.Entity("Domain.Entities.Categories.Category", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -67,7 +67,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Categories");
             });
 
-        modelBuilder.Entity("Domain.Entities.Goal", b =>
+        modelBuilder.Entity("Domain.Entities.Goals.Goal", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -120,7 +120,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
-        modelBuilder.Entity("Domain.Entities.GoalMovement", b =>
+        modelBuilder.Entity("Domain.Entities.Goals.GoalMovement", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -168,7 +168,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("GoalMovements");
             });
 
-        modelBuilder.Entity("Domain.Entities.Ledger", b =>
+        modelBuilder.Entity("Domain.Entities.Ledgers.Ledger", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -212,7 +212,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Ledgers");
             });
 
-        modelBuilder.Entity("Domain.Entities.LedgerMember", b =>
+        modelBuilder.Entity("Domain.Entities.Ledgers.LedgerMember", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -257,7 +257,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("LedgerMembers");
             });
 
-        modelBuilder.Entity("Domain.Entities.LedgerMovement", b =>
+        modelBuilder.Entity("Domain.Entities.Ledgers.LedgerMovement", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -305,7 +305,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("LedgerMovements");
             });
 
-        modelBuilder.Entity("Domain.Entities.RefreshToken", b =>
+        modelBuilder.Entity("Domain.Entities.Authentication.RefreshToken", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -344,7 +344,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("RefreshTokens");
             });
 
-        modelBuilder.Entity("Domain.Entities.Transaction", b =>
+        modelBuilder.Entity("Domain.Entities.Transactions.Transaction", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -388,7 +388,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
-        modelBuilder.Entity("Domain.Entities.User", b =>
+        modelBuilder.Entity("Domain.Entities.Users.User", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -436,81 +436,81 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Users");
             });
 
-        modelBuilder.Entity("Domain.Entities.Category", b =>
+        modelBuilder.Entity("Domain.Entities.Categories.Category", b =>
             {
-                b.HasOne("Domain.Entities.Ledger", null)
+                b.HasOne("Domain.Entities.Ledgers.Ledger", null)
                     .WithMany()
                     .HasForeignKey("LedgerId")
                     .OnDelete(DeleteBehavior.Restrict);
             });
 
-        modelBuilder.Entity("Domain.Entities.Goal", b =>
+        modelBuilder.Entity("Domain.Entities.Goals.Goal", b =>
             {
-                b.HasOne("Domain.Entities.Ledger", null)
+                b.HasOne("Domain.Entities.Ledgers.Ledger", null)
                     .WithMany()
                     .HasForeignKey("LedgerId")
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
             });
 
-        modelBuilder.Entity("Domain.Entities.GoalMovement", b =>
+        modelBuilder.Entity("Domain.Entities.Goals.GoalMovement", b =>
             {
-                b.HasOne("Domain.Entities.Category", null)
+                b.HasOne("Domain.Entities.Categories.Category", null)
                     .WithMany()
                     .HasForeignKey("CategoryId")
                     .OnDelete(DeleteBehavior.Restrict);
 
-                b.HasOne("Domain.Entities.Goal", null)
+                b.HasOne("Domain.Entities.Goals.Goal", null)
                     .WithMany()
                     .HasForeignKey("GoalId")
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
 
-                b.HasOne("Domain.Entities.Transaction", null)
+                b.HasOne("Domain.Entities.Transactions.Transaction", null)
                     .WithMany()
                     .HasForeignKey("TransactionId")
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
             });
 
-        modelBuilder.Entity("Domain.Entities.LedgerMember", b =>
+        modelBuilder.Entity("Domain.Entities.Ledgers.LedgerMember", b =>
             {
-                b.HasOne("Domain.Entities.Ledger", null)
+                b.HasOne("Domain.Entities.Ledgers.Ledger", null)
                     .WithMany()
                     .HasForeignKey("LedgerId")
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
 
-                b.HasOne("Domain.Entities.User", null)
+                b.HasOne("Domain.Entities.Users.User", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
             });
 
-        modelBuilder.Entity("Domain.Entities.LedgerMovement", b =>
+        modelBuilder.Entity("Domain.Entities.Ledgers.LedgerMovement", b =>
             {
-                b.HasOne("Domain.Entities.Category", null)
+                b.HasOne("Domain.Entities.Categories.Category", null)
                     .WithMany()
                     .HasForeignKey("CategoryId")
                     .OnDelete(DeleteBehavior.Restrict);
 
-                b.HasOne("Domain.Entities.Ledger", null)
+                b.HasOne("Domain.Entities.Ledgers.Ledger", null)
                     .WithMany()
                     .HasForeignKey("LedgerId")
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
 
-                b.HasOne("Domain.Entities.Transaction", null)
+                b.HasOne("Domain.Entities.Transactions.Transaction", null)
                     .WithMany()
                     .HasForeignKey("TransactionId")
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
             });
 
-        modelBuilder.Entity("Domain.Entities.RefreshToken", b =>
+        modelBuilder.Entity("Domain.Entities.Authentication.RefreshToken", b =>
             {
-                b.HasOne("Domain.Entities.User", null)
+                b.HasOne("Domain.Entities.Users.User", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)

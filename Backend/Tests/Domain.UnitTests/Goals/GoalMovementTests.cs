@@ -1,6 +1,8 @@
-using Domain.Entities;
+using Domain.Entities.Goals;
+using Domain.Entities.Ledgers;
+using Domain.Entities.Transactions;
 using Domain.Enums;
-using Domain.Errors;
+using Domain.Errors.Goals;
 
 namespace Domain.UnitTests.Goals;
 

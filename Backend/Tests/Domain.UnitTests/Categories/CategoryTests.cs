@@ -1,6 +1,6 @@
 using Domain.Constants;
-using Domain.Entities;
-using Domain.Errors;
+using Domain.Entities.Categories;
+using Domain.Errors.Categories;
 
 namespace Domain.UnitTests.Categories;
 
