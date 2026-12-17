@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261217183624_AddLedgerTransactions";
+    public override string LastMigrationId => "20261217193651_AddGoalTransactions";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -65,6 +65,107 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("LedgerId");
 
                 b.ToTable("Categories");
+            });
+
+        modelBuilder.Entity("Domain.Entities.Goal", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<Guid?>("CreatedBy")
+                    .HasColumnType("uuid");
+
+                b.Property<DateTime?>("DeletedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<Guid?>("DeletedBy")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Description")
+                    .HasMaxLength(500)
+                    .HasColumnType("character varying(500)");
+
+                b.Property<Guid>("LedgerId")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)");
+
+                b.Property<decimal>("TargetAmount")
+                    .HasPrecision(19, 4)
+                    .HasColumnType("numeric(19,4)");
+
+                b.Property<DateOnly?>("TargetDate")
+                    .HasColumnType("date");
+
+                b.Property<DateTime?>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<Guid?>("UpdatedBy")
+                    .HasColumnType("uuid");
+
+                b.HasKey("Id");
+
+                b.HasIndex("LedgerId");
+
+                b.ToTable("Goals", t =>
+                    {
+                        t.HasCheckConstraint("CK_Goals_TargetAmount", "\"TargetAmount\" > 0");
+                    });
+            });
+
+        modelBuilder.Entity("Domain.Entities.GoalMovement", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<Guid?>("CategoryId")
+                    .HasColumnType("uuid");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<Guid?>("CreatedBy")
+                    .HasColumnType("uuid");
+
+                b.Property<DateTime?>("DeletedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<Guid?>("DeletedBy")
+                    .HasColumnType("uuid");
+
+                b.Property<Guid>("GoalId")
+                    .HasColumnType("uuid");
+
+                b.Property<Guid>("TransactionId")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Type")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<DateTime?>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<Guid?>("UpdatedBy")
+                    .HasColumnType("uuid");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CategoryId");
+
+                b.HasIndex("GoalId");
+
+                b.HasIndex("TransactionId");
+
+                b.ToTable("GoalMovements");
             });
 
         modelBuilder.Entity("Domain.Entities.Ledger", b =>
@@ -341,6 +442,35 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("LedgerId")
                     .OnDelete(DeleteBehavior.Restrict);
+            });
+
+        modelBuilder.Entity("Domain.Entities.Goal", b =>
+            {
+                b.HasOne("Domain.Entities.Ledger", null)
+                    .WithMany()
+                    .HasForeignKey("LedgerId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("Domain.Entities.GoalMovement", b =>
+            {
+                b.HasOne("Domain.Entities.Category", null)
+                    .WithMany()
+                    .HasForeignKey("CategoryId")
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                b.HasOne("Domain.Entities.Goal", null)
+                    .WithMany()
+                    .HasForeignKey("GoalId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("Domain.Entities.Transaction", null)
+                    .WithMany()
+                    .HasForeignKey("TransactionId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
             });
 
         modelBuilder.Entity("Domain.Entities.LedgerMember", b =>

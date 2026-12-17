@@ -19,5 +19,9 @@ public interface IApplicationDbContext
 
     DbSet<LedgerMovement> LedgerMovements { get; set; }
 
+    DbSet<Goal> Goals { get; set; }
+
+    DbSet<GoalMovement> GoalMovements { get; set; }
+
     Task<bool> CanConnectAsync(CancellationToken cancellationToken);
 }

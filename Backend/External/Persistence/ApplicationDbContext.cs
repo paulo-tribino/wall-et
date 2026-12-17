@@ -26,6 +26,10 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
 
     public DbSet<LedgerMovement> LedgerMovements { get; set; }
 
+    public DbSet<Goal> Goals { get; set; }
+
+    public DbSet<GoalMovement> GoalMovements { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasCollation(
