@@ -1,5 +1,8 @@
+using Infrastructure.DI;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
-using Presentation.Extensions;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Presentation.Endpoints;
 
 namespace Presentation.DI;
 
@@ -11,7 +14,6 @@ public static class DependencyInjection
         {
             config.AddPolicy(name: "CorsPolicy", builder =>
             {
-                // Allow any origin for maximum compatibility with mobile apps
                 builder.AllowAnyOrigin()
                     .AllowAnyHeader()
                     .AllowAnyMethod();
@@ -19,6 +21,32 @@ public static class DependencyInjection
         });
 
         services.AddEndpoints();
+
+        return services;
+    }
+
+    public static IApplicationBuilder MapEndpoints(this WebApplication app)
+    {
+        var endpoints = app.Services.GetRequiredService<IEnumerable<IEndpoint>>();
+
+        foreach (var endpoint in endpoints)
+        {
+            endpoint.MapEndpoint(app);
+        }
+
+        return app;
+    }
+
+    private static IServiceCollection AddEndpoints(this IServiceCollection services)
+    {
+        var assembly = PresentationAssembly.Assembly;
+
+        var endpointServiceDescriptors = assembly.DefinedTypes
+            .Where(type => type is { IsAbstract: false, IsInterface: false } &&
+                           type.IsAssignableTo(typeof(IEndpoint)))
+            .Select(type => ServiceDescriptor.Transient(typeof(IEndpoint), type));
+
+        services.TryAddEnumerable(endpointServiceDescriptors);
 
         return services;
     }

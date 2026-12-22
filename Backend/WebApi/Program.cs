@@ -2,7 +2,6 @@ using Application.DI;
 using Infrastructure.DI;
 using Persistence.DI;
 using Presentation.DI;
-using Presentation.Extensions;
 using Presentation.Middleware;
 using Scalar.AspNetCore;
 using Serilog;
@@ -27,6 +26,8 @@ var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {
+    await app.Services.ApplyMigrationsAsync();
+
     app.MapOpenApi();
 
     app.MapScalarApiReference(options =>

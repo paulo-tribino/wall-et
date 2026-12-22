@@ -4,6 +4,7 @@ using Application.Abstractions.Views;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Persistence.ConstraintErrorMappers;
 using Persistence.Repositories;
 using Persistence.UnitsOfWork;
@@ -60,5 +61,22 @@ public static class DependencyInjection
         services.AddTransient<IDatabaseHealthChecker, DatabaseHealthChecker>();
 
         return services;
+    }
+
+    public static async Task ApplyMigrationsAsync(this IServiceProvider serviceProvider)
+    {
+        await using var scope = serviceProvider.CreateAsyncScope();
+
+        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        var logger = scope.ServiceProvider.GetRequiredService<ILogger<ApplicationDbContext>>();
+
+        var pending = (await db.Database.GetPendingMigrationsAsync()).ToList();
+
+        logger.LogInformation("Found {Count} pending migration(s): {Migrations}", pending.Count, pending);
+
+        // Called even with nothing pending: it throws when the model has changes that no migration covers.
+        await db.Database.MigrateAsync();
+
+        logger.LogInformation("Database is up to date.");
     }
 }

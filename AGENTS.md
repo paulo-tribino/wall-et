@@ -68,6 +68,7 @@ Read the relevant guides before changing code, not after:
 | Task | Read |
 | --- | --- |
 | Any change | `.agents/architecture.md`: layers, request flow, and the concurrency and retry checklist |
+| Any C# change | `.agents/code-style.md`: line breaks, naming, member order, responsibilities, and code quality |
 | Entities, invariants, domain errors | `.agents/domain.md` |
 | Commands, queries, validators, DTOs | `.agents/application.md` |
 | EF configurations, migrations, repositories, views, transactions, locking | `.agents/persistence.md` |

@@ -71,7 +71,9 @@ In other environments, use environment variables such as `ConnectionStrings__Def
 
 ### 3. Apply migrations
 
-Migrations are not applied at startup:
+In the `Development` environment, the API applies pending migrations at startup. Startup fails if the model has changes that no migration covers.
+
+In other environments, migrations are not applied at startup. Apply them as a separate step:
 
 ```bash
 dotnet ef database update --project External/Persistence --startup-project WebApi
