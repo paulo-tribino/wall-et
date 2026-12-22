@@ -2,6 +2,7 @@ using Application.Abstractions.Database;
 using Application.Abstractions.Hashers;
 using Application.Abstractions.Messaging;
 using Application.Abstractions.Repositories;
+using Application.Locks;
 using Domain.Errors.Users;
 using SharedKernel;
 
@@ -27,6 +28,10 @@ internal sealed class UpdateUserPasswordCommandHandler : ICommandHandler<UpdateU
         UpdateUserPasswordCommand command,
         CancellationToken cancellationToken)
     {
+        await using var transaction = await _unitOfWork.BeginLockedTransactionAsync(
+            cancellationToken,
+            UserLock.GetKey(command.userId));
+
         var user = await _userRepository.GetByIdAsync(command.userId, cancellationToken);
 
         if (user is null)
@@ -43,9 +48,7 @@ internal sealed class UpdateUserPasswordCommandHandler : ICommandHandler<UpdateU
 
         user.UpdatePassword(newPasswordHash, command.userId);
 
-        _userRepository.Update(user);
-
-        await _unitOfWork.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
 
         return Result.Success();
     }

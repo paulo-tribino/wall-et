@@ -29,5 +29,17 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
         builder
             .Property(u => u.PasswordHash)
             .HasMaxLength(200);
+
+        builder
+            .HasIndex(u => u.Username)
+            .HasDatabaseName(UserIndexes.Username)
+            .IsUnique()
+            .HasFilter(IndexFilters.ActiveUser);
+
+        builder
+            .HasIndex(u => u.Email)
+            .HasDatabaseName(UserIndexes.Email)
+            .IsUnique()
+            .HasFilter(IndexFilters.ActiveUser);
     }
 }

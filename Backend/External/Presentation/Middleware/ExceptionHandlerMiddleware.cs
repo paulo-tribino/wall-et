@@ -17,6 +17,10 @@ public sealed class ExceptionHandlerMiddleware(
         {
             context.Response.StatusCode = StatusCodes.Status499ClientClosedRequest;
         }
+        catch (BadHttpRequestException ex)
+        {
+            context.Response.StatusCode = ex.StatusCode;
+        }
         catch (Exception ex)
         {
             logger.LogError(ex, "An unhandled exception occurred while processing the request.");

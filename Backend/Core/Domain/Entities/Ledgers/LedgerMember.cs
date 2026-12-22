@@ -28,7 +28,7 @@ public sealed class LedgerMember : Entity
 
     public LedgerRole Role { get; private set; }
 
-    public static Result<LedgerMember> Create(
+    internal static Result<LedgerMember> Create(
         Guid ledgerId,
         Guid userId,
         LedgerRole role,
@@ -48,5 +48,24 @@ public sealed class LedgerMember : Entity
         member.SetCreated(createdById);
 
         return Result.Success(member);
+    }
+
+    internal Result ChangeRole(LedgerRole role, Guid? userId)
+    {
+        if (!Enum.IsDefined(role))
+        {
+            return Result.Failure(LedgerMemberErrors.InvalidRole);
+        }
+
+        Role = role;
+
+        SetUpdated(userId);
+
+        return Result.Success();
+    }
+
+    internal void Delete(Guid? userId)
+    {
+        SetDeleted(userId);
     }
 }

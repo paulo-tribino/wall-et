@@ -9,8 +9,8 @@ public interface IUserView
         Guid id,
         CancellationToken cancellationToken);
 
-    Task<PagedList<UserDto>> GetPagedAsync(
-        int page,
+    Task<CursorPage<UserDto>> GetPageAsync(
         int pageSize,
+        Guid? cursor,
         CancellationToken cancellationToken);
 }

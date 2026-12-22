@@ -3,6 +3,7 @@ using Application.Abstractions.Database;
 using Application.Abstractions.Messaging;
 using Application.Abstractions.Repositories;
 using Application.Dtos;
+using Application.Locks;
 using Domain.Errors.Authentication;
 using SharedKernel;
 
@@ -43,8 +44,8 @@ internal sealed class RefreshCommandHandler : ICommandHandler<RefreshCommand, Au
         }
 
         await using (var transaction = await _unitOfWork.BeginLockedTransactionAsync(
-                         RefreshTokenFamilyLock.GetKey(familyId.Value),
-                         cancellationToken))
+                         cancellationToken,
+                         RefreshTokenFamilyLock.GetKey(familyId.Value)))
         {
             var currentToken = await _refreshTokenRepository.GetByHashAsync(tokenHash, cancellationToken);
             if (currentToken is null)

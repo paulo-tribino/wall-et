@@ -1,6 +1,7 @@
 using Application.Abstractions.Database;
 using Application.Abstractions.Messaging;
 using Application.Abstractions.Repositories;
+using Application.Locks;
 using Domain.Errors.Users;
 using SharedKernel;
 
@@ -23,6 +24,10 @@ internal sealed class UpdateUserProfileCommandHandler : ICommandHandler<UpdateUs
         UpdateUserProfileCommand command,
         CancellationToken cancellationToken)
     {
+        await using var transaction = await _unitOfWork.BeginLockedTransactionAsync(
+            cancellationToken,
+            UserLock.GetKey(command.userId));
+
         var user = await _userRepository.GetByIdAsync(command.userId, cancellationToken);
 
         if (user is null)
@@ -30,14 +35,18 @@ internal sealed class UpdateUserProfileCommandHandler : ICommandHandler<UpdateUs
             return Result.Failure(UserErrors.NotFound);
         }
 
-        if (user.Username != command.username &&
-            await _userRepository.ExistsByUsernameAsync(command.username, cancellationToken))
+        if (await _userRepository.ExistsByUsernameAsync(
+                command.username,
+                excludedUserId: user.Id,
+                cancellationToken: cancellationToken))
         {
             return Result.Failure(UserErrors.UsernameAlreadyInUse);
         }
 
-        if (user.Email != command.email &&
-            await _userRepository.ExistsByEmailAsync(command.email, cancellationToken))
+        if (await _userRepository.ExistsByEmailAsync(
+                command.email,
+                excludedUserId: user.Id,
+                cancellationToken: cancellationToken))
         {
             return Result.Failure(UserErrors.EmailAlreadyInUse);
         }
@@ -48,9 +57,7 @@ internal sealed class UpdateUserProfileCommandHandler : ICommandHandler<UpdateUs
             command.email,
             command.updatedBy);
 
-        _userRepository.Update(user);
-
-        await _unitOfWork.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
 
         return Result.Success();
     }

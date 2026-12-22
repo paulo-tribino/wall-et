@@ -23,7 +23,8 @@ internal sealed class UserRepository : IUserRepository
     {
         return await _context.Users
             .FirstOrDefaultAsync(u =>
-                u.Id == id && !u.DeletedAt.HasValue,
+                    u.Id == id &&
+                    !u.DeletedAt.HasValue,
                 cancellationToken);
     }
 
@@ -31,7 +32,8 @@ internal sealed class UserRepository : IUserRepository
     {
         return await _context.Users
             .FirstOrDefaultAsync(u =>
-                u.Email == email && !u.DeletedAt.HasValue,
+                    u.Email == email &&
+                    !u.DeletedAt.HasValue,
                 cancellationToken);
     }
 
@@ -39,7 +41,8 @@ internal sealed class UserRepository : IUserRepository
     {
         return await _context.Users
             .AnyAsync(u =>
-                u.Email == email && !u.DeletedAt.HasValue,
+                    u.Email == email &&
+                    !u.DeletedAt.HasValue,
                 cancellationToken);
     }
 
@@ -47,12 +50,41 @@ internal sealed class UserRepository : IUserRepository
     {
         return await _context.Users
             .AnyAsync(u =>
-                u.Username == username && !u.DeletedAt.HasValue,
+                    u.Username == username &&
+                    !u.DeletedAt.HasValue,
                 cancellationToken);
     }
 
-    public void Update(User user)
+    public async Task<bool> ExistsByEmailAsync(
+        string email,
+        Guid excludedUserId,
+        CancellationToken cancellationToken)
     {
-        _context.Users.Update(user);
+        return await _context.Users.AnyAsync(user =>
+                user.Id != excludedUserId &&
+                user.Email == email &&
+                !user.DeletedAt.HasValue,
+            cancellationToken);
+    }
+
+    public async Task<bool> ExistsByUsernameAsync(
+        string username,
+        Guid excludedUserId,
+        CancellationToken cancellationToken)
+    {
+        return await _context.Users.AnyAsync(user =>
+                user.Id != excludedUserId &&
+                user.Username == username &&
+                !user.DeletedAt.HasValue,
+            cancellationToken);
+    }
+
+    public async Task<bool> ExistsByIdAsync(Guid userId, CancellationToken cancellationToken)
+    {
+        return await _context.Users
+            .AnyAsync(user =>
+                    user.Id == userId &&
+                    !user.DeletedAt.HasValue,
+                cancellationToken);
     }
 }

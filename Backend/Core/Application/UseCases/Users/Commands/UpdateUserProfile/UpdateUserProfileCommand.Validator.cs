@@ -1,3 +1,4 @@
+using Application.Errors;
 using FluentValidation;
 
 namespace Application.UseCases.Users.Commands.UpdateUserProfile;
@@ -7,16 +8,19 @@ internal sealed class UpdateUserProfileCommandValidator : AbstractValidator<Upda
     public UpdateUserProfileCommandValidator()
     {
         RuleFor(command => command.userId)
-            .NotEmpty().WithMessage("User ID cannot be empty");
+            .NotEmpty().WithMessage(UserValidationErrors.UserIdRequired.Description);
+
+        RuleFor(command => command.updatedBy)
+            .NotEmpty().WithMessage(ValidationErrors.ActorIdRequired.Description);
 
         RuleFor(command => command.name)
-            .NotEmpty().WithMessage("Name cannot be empty");
+            .NotEmpty().WithMessage(UserValidationErrors.NameRequired.Description);
 
         RuleFor(command => command.username)
-            .NotEmpty().WithMessage("Username cannot be empty");
+            .NotEmpty().WithMessage(UserValidationErrors.UsernameRequired.Description);
 
         RuleFor(command => command.email)
-            .NotEmpty().WithMessage("Email cannot be empty")
-            .EmailAddress().WithMessage("Invalid email address");
+            .NotEmpty().WithMessage(UserValidationErrors.EmailRequired.Description)
+            .EmailAddress().WithMessage(UserValidationErrors.EmailInvalid.Description);
     }
 }

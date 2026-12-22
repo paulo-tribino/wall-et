@@ -20,12 +20,6 @@ internal sealed class LedgerMemberConfiguration : IEntityTypeConfiguration<Ledge
             .IsRequired();
 
         builder
-            .HasOne<Ledger>()
-            .WithMany()
-            .HasForeignKey(member => member.LedgerId)
-            .OnDelete(DeleteBehavior.Restrict);
-
-        builder
             .HasOne<User>()
             .WithMany()
             .HasForeignKey(member => member.UserId)

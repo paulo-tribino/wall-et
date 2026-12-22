@@ -4,7 +4,9 @@ using Application.Abstractions.Views;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Persistence.ConstraintErrorMappers;
 using Persistence.Repositories;
+using Persistence.UnitsOfWork;
 using Persistence.Views;
 
 namespace Persistence.DI;
@@ -36,9 +38,11 @@ public static class DependencyInjection
     {
         // Must be Scoped so repositories, transactions, and advisory locks share the same DbContext connection and change tracker per request.
         services.AddScoped<IUnitOfWork, UnitOfWork>();
+        services.AddSingleton<IConstraintErrorMapper, UniqueConstraintErrorMapper>();
 
         services.AddTransient<IUserRepository, UserRepository>();
         services.AddTransient<IRefreshTokenRepository, RefreshTokenRepository>();
+        services.AddTransient<ILedgerRepository, LedgerRepository>();
 
         return services;
     }
@@ -46,6 +50,7 @@ public static class DependencyInjection
     private static IServiceCollection AddViews(this IServiceCollection services)
     {
         services.AddTransient<IUserView, UserView>();
+        services.AddTransient<ILedgerView, LedgerView>();
 
         return services;
     }

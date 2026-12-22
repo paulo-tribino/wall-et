@@ -12,7 +12,11 @@ public interface IUserRepository
 
     Task<bool> ExistsByEmailAsync(string email, CancellationToken cancellationToken);
 
+    Task<bool> ExistsByEmailAsync(string email, Guid excludedUserId, CancellationToken cancellationToken);
+
     Task<bool> ExistsByUsernameAsync(string username, CancellationToken cancellationToken);
 
-    void Update(User user);
+    Task<bool> ExistsByUsernameAsync(string username, Guid excludedUserId, CancellationToken cancellationToken);
+
+    Task<bool> ExistsByIdAsync(Guid userId, CancellationToken cancellationToken);
 }

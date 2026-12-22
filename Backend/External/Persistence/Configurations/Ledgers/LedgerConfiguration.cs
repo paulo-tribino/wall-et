@@ -28,5 +28,15 @@ internal sealed class LedgerConfiguration : IEntityTypeConfiguration<Ledger>
             .IsRequired()
             .HasMaxLength(FinancialFieldLengths.Currency)
             .IsFixedLength();
+
+        builder
+            .HasMany(ledger => ledger.Members)
+            .WithOne()
+            .HasForeignKey(member => member.LedgerId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder
+            .Navigation(ledger => ledger.Members)
+            .UsePropertyAccessMode(PropertyAccessMode.Field);
     }
 }

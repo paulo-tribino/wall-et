@@ -1,3 +1,5 @@
+using Application.Errors;
+using Domain.Constants;
 using FluentValidation;
 
 namespace Application.UseCases.Users.Commands.UpdateUserPassword;
@@ -7,13 +9,13 @@ internal sealed class UpdateUserPasswordCommandValidator : AbstractValidator<Upd
     public UpdateUserPasswordCommandValidator()
     {
         RuleFor(command => command.userId)
-            .NotEmpty().WithMessage("User ID cannot be empty");
+            .NotEmpty().WithMessage(UserValidationErrors.UserIdRequired.Description);
 
         RuleFor(command => command.currentPassword)
-            .NotEmpty().WithMessage("Current password cannot be empty");
+            .NotEmpty().WithMessage(UserValidationErrors.CurrentPasswordRequired.Description);
 
         RuleFor(command => command.newPassword)
-            .NotEmpty().WithMessage("New password cannot be empty")
-            .MinimumLength(8).WithMessage("New password must be at least 8 characters");
+            .NotEmpty().WithMessage(UserValidationErrors.NewPasswordRequired.Description)
+            .MinimumLength(UserFieldLengths.MinimumPassword).WithMessage(UserValidationErrors.NewPasswordTooShort.Description);
     }
 }

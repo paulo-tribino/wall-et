@@ -1,4 +1,5 @@
 ﻿using System.Reflection;
+using Application.Abstractions.Database;
 using Application.Abstractions.Messaging;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,7 +15,9 @@ public static class DependencyInjection
         services.AddValidatorsFromAssembly(ApplicationAssembly.Assembly, includeInternalTypes: true);
         services.TryAddScoped<ISender>(serviceProvider =>
             new ValidationSenderDecorator(
-                new Sender(serviceProvider),
+                new ConstraintErrorSenderDecorator(
+                    new Sender(serviceProvider),
+                    serviceProvider.GetServices<IConstraintErrorMapper>()),
                 serviceProvider));
 
         return services;

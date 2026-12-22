@@ -1,3 +1,5 @@
+using Application.Errors;
+using Domain.Constants;
 using FluentValidation;
 
 namespace Application.UseCases.Users.Commands.CreateUser;
@@ -7,17 +9,17 @@ internal sealed class CreateUserCommandValidator : AbstractValidator<CreateUserC
     public CreateUserCommandValidator()
     {
         RuleFor(command => command.name)
-            .NotEmpty().WithMessage("Name cannot be empty");
+            .NotEmpty().WithMessage(UserValidationErrors.NameRequired.Description);
 
         RuleFor(command => command.username)
-            .NotEmpty().WithMessage("Username cannot be empty");
+            .NotEmpty().WithMessage(UserValidationErrors.UsernameRequired.Description);
 
         RuleFor(command => command.email)
-            .NotEmpty().WithMessage("Email cannot be empty")
-            .EmailAddress().WithMessage("Invalid email address");
+            .NotEmpty().WithMessage(UserValidationErrors.EmailRequired.Description)
+            .EmailAddress().WithMessage(UserValidationErrors.EmailInvalid.Description);
 
         RuleFor(command => command.password)
-            .NotEmpty().WithMessage("Password cannot be empty")
-            .MinimumLength(8).WithMessage("Password must be at least 8 characters");
+            .NotEmpty().WithMessage(UserValidationErrors.PasswordRequired.Description)
+            .MinimumLength(UserFieldLengths.MinimumPassword).WithMessage(UserValidationErrors.PasswordTooShort.Description);
     }
 }

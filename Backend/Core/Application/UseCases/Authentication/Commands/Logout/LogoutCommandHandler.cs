@@ -2,6 +2,7 @@ using Application.Abstractions.Authentication;
 using Application.Abstractions.Database;
 using Application.Abstractions.Messaging;
 using Application.Abstractions.Repositories;
+using Application.Locks;
 using SharedKernel;
 
 namespace Application.UseCases.Authentication.Commands.Logout;
@@ -35,8 +36,8 @@ internal sealed class LogoutCommandHandler : ICommandHandler<LogoutCommand>
         }
 
         await using (var transaction = await _unitOfWork.BeginLockedTransactionAsync(
-                         RefreshTokenFamilyLock.GetKey(familyId.Value),
-                         cancellationToken))
+                         cancellationToken,
+                         RefreshTokenFamilyLock.GetKey(familyId.Value)))
         {
             await _refreshTokenRepository.RevokeFamilyAsync(
                 familyId.Value,

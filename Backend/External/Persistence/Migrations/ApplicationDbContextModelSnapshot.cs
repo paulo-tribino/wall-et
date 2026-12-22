@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261217193651_AddGoalTransactions";
+    public override string LastMigrationId => "20261217222715_AddActiveUserUniqueness";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -27,6 +27,45 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
             .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
         NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+
+        modelBuilder.Entity("Domain.Entities.Authentication.RefreshToken", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<DateTime>("ExpiresAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<Guid>("FamilyId")
+                    .HasColumnType("uuid");
+
+                b.Property<DateTime?>("RevokedAt")
+                    .IsConcurrencyToken()
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("TokenHash")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uuid");
+
+                b.HasKey("Id");
+
+                b.HasIndex("FamilyId");
+
+                b.HasIndex("TokenHash")
+                    .IsUnique();
+
+                b.HasIndex("UserId");
+
+                b.ToTable("RefreshTokens");
+            });
 
         modelBuilder.Entity("Domain.Entities.Categories.Category", b =>
             {
@@ -305,45 +344,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("LedgerMovements");
             });
 
-        modelBuilder.Entity("Domain.Entities.Authentication.RefreshToken", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid");
-
-                b.Property<DateTime>("CreatedAt")
-                    .HasColumnType("timestamp with time zone");
-
-                b.Property<DateTime>("ExpiresAt")
-                    .HasColumnType("timestamp with time zone");
-
-                b.Property<Guid>("FamilyId")
-                    .HasColumnType("uuid");
-
-                b.Property<DateTime?>("RevokedAt")
-                    .IsConcurrencyToken()
-                    .HasColumnType("timestamp with time zone");
-
-                b.Property<string>("TokenHash")
-                    .IsRequired()
-                    .HasMaxLength(64)
-                    .HasColumnType("character varying(64)");
-
-                b.Property<Guid>("UserId")
-                    .HasColumnType("uuid");
-
-                b.HasKey("Id");
-
-                b.HasIndex("FamilyId");
-
-                b.HasIndex("TokenHash")
-                    .IsUnique();
-
-                b.HasIndex("UserId");
-
-                b.ToTable("RefreshTokens");
-            });
-
         modelBuilder.Entity("Domain.Entities.Transactions.Transaction", b =>
             {
                 b.Property<Guid>("Id")
@@ -433,7 +433,26 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
+                b.HasIndex("Email")
+                    .IsUnique()
+                    .HasDatabaseName("IX_Users_Email_Active")
+                    .HasFilter("\"DeletedAt\" IS NULL");
+
+                b.HasIndex("Username")
+                    .IsUnique()
+                    .HasDatabaseName("IX_Users_Username_Active")
+                    .HasFilter("\"DeletedAt\" IS NULL");
+
                 b.ToTable("Users");
+            });
+
+        modelBuilder.Entity("Domain.Entities.Authentication.RefreshToken", b =>
+            {
+                b.HasOne("Domain.Entities.Users.User", null)
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
             });
 
         modelBuilder.Entity("Domain.Entities.Categories.Category", b =>
@@ -505,15 +524,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("TransactionId")
                     .OnDelete(DeleteBehavior.Restrict)
-                    .IsRequired();
-            });
-
-        modelBuilder.Entity("Domain.Entities.Authentication.RefreshToken", b =>
-            {
-                b.HasOne("Domain.Entities.Users.User", null)
-                    .WithMany()
-                    .HasForeignKey("UserId")
-                    .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
             });
 #pragma warning restore 612, 618
