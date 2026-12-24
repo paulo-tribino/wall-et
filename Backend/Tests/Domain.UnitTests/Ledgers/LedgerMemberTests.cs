@@ -15,11 +15,7 @@ public sealed class LedgerMemberTests
         var creatorId = Guid.NewGuid();
         var actorId = Guid.NewGuid();
 
-        var member = LedgerMember.Create(
-            Guid.NewGuid(),
-            Guid.NewGuid(),
-            LedgerRole.Member,
-            creatorId).Value!;
+        var member = LedgerMemberFixture.CreateMember(LedgerRole.Member, creatorId);
 
         // Act
         var result = member.ChangeRole(role, actorId);
@@ -36,11 +32,7 @@ public sealed class LedgerMemberTests
     public void ChangeRole_LeavesStateUnchanged_WhenRoleIsInvalid()
     {
         // Arrange
-        var member = LedgerMember.Create(
-            Guid.NewGuid(),
-            Guid.NewGuid(),
-            LedgerRole.Owner,
-            Guid.NewGuid()).Value!;
+        var member = LedgerMemberFixture.CreateMember(LedgerRole.Owner);
 
         // Act
         var result = member.ChangeRole((LedgerRole)99, Guid.NewGuid());
@@ -61,11 +53,7 @@ public sealed class LedgerMemberTests
         var updaterId = Guid.NewGuid();
         var actorId = Guid.NewGuid();
 
-        var member = LedgerMember.Create(
-            Guid.NewGuid(),
-            Guid.NewGuid(),
-            LedgerRole.Member,
-            creatorId).Value!;
+        var member = LedgerMemberFixture.CreateMember(LedgerRole.Member, creatorId);
 
         member.ChangeRole(LedgerRole.Owner, updaterId);
 

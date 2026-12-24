@@ -1,6 +1,7 @@
 using Domain.Constants;
 using Domain.Enums;
 using Domain.Errors.Ledgers;
+using Domain.Errors.Transactions;
 using SharedKernel;
 
 namespace Domain.Entities.Ledgers;
@@ -212,6 +213,33 @@ public sealed class Ledger : Entity
         return Result.Success();
     }
 
+    public Result EnsureCanRecord(Guid actorId)
+    {
+        var member = FindActiveMemberByUserId(actorId);
+        if (DeletedAt.HasValue || member is null)
+        {
+            return Result.Failure(LedgerErrors.NotFound);
+        }
+
+        return Result.Success();
+    }
+
+    public Result EnsureCanChangeMovement(Guid actorId, Guid? movementCreatorId)
+    {
+        var member = FindActiveMemberByUserId(actorId);
+        if (DeletedAt.HasValue || member is null)
+        {
+            return Result.Failure(LedgerErrors.NotFound);
+        }
+
+        if (member.Role != LedgerRole.Owner && movementCreatorId != actorId)
+        {
+            return Result.Failure(TransactionErrors.Forbidden);
+        }
+
+        return Result.Success();
+    }
+
     internal Result<LedgerMember> AddMember(
         Guid userId,
         LedgerRole role,
@@ -247,15 +275,17 @@ public sealed class Ledger : Entity
     private Result EnsureCanManage(Guid actorId)
     {
         var member = FindActiveMemberByUserId(actorId);
-
         if (DeletedAt.HasValue || member is null)
         {
             return Result.Failure(LedgerErrors.NotFound);
         }
 
-        return member.Role == LedgerRole.Owner
-            ? Result.Success()
-            : Result.Failure(LedgerErrors.Forbidden);
+        if (member.Role != LedgerRole.Owner)
+        {
+            return Result.Failure(LedgerErrors.Forbidden);
+        }
+
+        return Result.Success();
     }
 
     private bool IsLastActiveOwner(LedgerMember owner)

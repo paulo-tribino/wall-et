@@ -1,8 +1,8 @@
 using Domain.Entities.Goals;
 using Domain.Entities.Ledgers;
-using Domain.Entities.Transactions;
 using Domain.Enums;
 using Domain.Errors.Goals;
+using Domain.UnitTests.Transactions;
 
 namespace Domain.UnitTests.Goals;
 
@@ -12,11 +12,7 @@ public sealed class GoalMovementTests
     public void Create_RetainsSharedTransaction_WhenLedgerFundsGoal()
     {
         // Arrange
-        var transaction = Transaction.Create(
-            "Transfer",
-            123.4567m,
-            DateTime.UtcNow,
-            null).Value!;
+        var transaction = TransactionFixture.CreateTransaction(amount: 123.4567m);
 
         // Act
         var outgoing = LedgerMovement.Create(

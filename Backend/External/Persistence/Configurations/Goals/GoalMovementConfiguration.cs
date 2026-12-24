@@ -1,6 +1,5 @@
 using Domain.Entities.Categories;
 using Domain.Entities.Goals;
-using Domain.Entities.Transactions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Persistence.Constants;
@@ -24,12 +23,6 @@ internal sealed class GoalMovementConfiguration : IEntityTypeConfiguration<GoalM
             .HasOne<Goal>()
             .WithMany()
             .HasForeignKey(movement => movement.GoalId)
-            .OnDelete(DeleteBehavior.Restrict);
-
-        builder
-            .HasOne<Transaction>()
-            .WithMany()
-            .HasForeignKey(movement => movement.TransactionId)
             .OnDelete(DeleteBehavior.Restrict);
 
         builder

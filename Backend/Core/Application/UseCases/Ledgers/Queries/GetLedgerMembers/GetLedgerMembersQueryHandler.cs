@@ -13,11 +13,16 @@ internal sealed class
     GetLedgerMembersQueryHandler : IQueryHandler<GetLedgerMembersQuery, CursorPage<LedgerMemberDto>>
 {
     private readonly IUserRepository _userRepository;
+    private readonly ILedgerRepository _ledgerRepository;
     private readonly ILedgerView _ledgerView;
 
-    public GetLedgerMembersQueryHandler(IUserRepository userRepository, ILedgerView ledgerView)
+    public GetLedgerMembersQueryHandler(
+        IUserRepository userRepository,
+        ILedgerRepository ledgerRepository,
+        ILedgerView ledgerView)
     {
         _userRepository = userRepository;
+        _ledgerRepository = ledgerRepository;
         _ledgerView = ledgerView;
     }
 
@@ -30,10 +35,10 @@ internal sealed class
             return Result.Failure<CursorPage<LedgerMemberDto>>(UserErrors.NotFound);
         }
 
-        if (await _ledgerView.GetForUserAsync(
+        if (!await _ledgerRepository.ExistsForUserAsync(
                 query.LedgerId,
                 query.ActorId,
-                cancellationToken) is null)
+                cancellationToken))
         {
             return Result.Failure<CursorPage<LedgerMemberDto>>(LedgerErrors.NotFound);
         }

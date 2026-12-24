@@ -1,4 +1,5 @@
 using Application.Errors;
+using Application.Extensions;
 using FluentValidation;
 
 namespace Application.UseCases.Users.Commands.UpdateUserProfile;
@@ -14,13 +15,16 @@ internal sealed class UpdateUserProfileCommandValidator : AbstractValidator<Upda
             .NotEmpty().WithMessage(ValidationErrors.ActorIdRequired.Description);
 
         RuleFor(command => command.name)
-            .NotEmpty().WithMessage(UserValidationErrors.NameRequired.Description);
+            .NotEmpty().WithMessage(UserValidationErrors.NameRequired.Description)
+            .WithoutNullCharacter();
 
         RuleFor(command => command.username)
-            .NotEmpty().WithMessage(UserValidationErrors.UsernameRequired.Description);
+            .NotEmpty().WithMessage(UserValidationErrors.UsernameRequired.Description)
+            .WithoutNullCharacter();
 
         RuleFor(command => command.email)
             .NotEmpty().WithMessage(UserValidationErrors.EmailRequired.Description)
-            .EmailAddress().WithMessage(UserValidationErrors.EmailInvalid.Description);
+            .EmailAddress().WithMessage(UserValidationErrors.EmailInvalid.Description)
+            .WithoutNullCharacter();
     }
 }

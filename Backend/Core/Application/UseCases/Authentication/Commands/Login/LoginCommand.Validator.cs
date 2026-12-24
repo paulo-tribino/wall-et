@@ -1,3 +1,4 @@
+using Application.Extensions;
 using FluentValidation;
 
 namespace Application.UseCases.Authentication.Commands.Login;
@@ -8,7 +9,8 @@ internal sealed class LoginCommandValidator : AbstractValidator<LoginCommand>
     {
         RuleFor(command => command.email)
             .NotEmpty()
-            .EmailAddress();
+            .EmailAddress()
+            .WithoutNullCharacter();
 
         RuleFor(command => command.password)
             .NotEmpty();

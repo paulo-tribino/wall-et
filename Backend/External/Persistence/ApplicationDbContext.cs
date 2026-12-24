@@ -7,6 +7,7 @@ using Domain.Entities.Transactions;
 using Domain.Entities.Users;
 using Microsoft.EntityFrameworkCore;
 using Persistence.DI;
+using SharedKernel;
 
 namespace Persistence;
 
@@ -44,10 +45,29 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
             deterministic: false);
 
         modelBuilder.ApplyConfigurationsFromAssembly(PersistanceAssembly.Assembly);
+
+        UseDomainAssignedIds(modelBuilder);
     }
 
     public Task<bool> CanConnectAsync(CancellationToken cancellationToken)
     {
         return Database.CanConnectAsync(cancellationToken);
+    }
+
+    private static void UseDomainAssignedIds(ModelBuilder modelBuilder)
+    {
+        var entityTypes = modelBuilder.Model
+            .GetEntityTypes()
+            .Where(entityType => entityType.ClrType.IsAssignableTo(typeof(Entity)))
+            .ToArray();
+
+        foreach (var entityType in entityTypes)
+        {
+            // Otherwise EF updates, instead of inserting, a child added to a loaded aggregate.
+            modelBuilder
+                .Entity(entityType.ClrType)
+                .Property(nameof(Entity.Id))
+                .ValueGeneratedNever();
+        }
     }
 }

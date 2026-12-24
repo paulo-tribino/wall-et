@@ -13,7 +13,7 @@ wall-et is the backend for a personal and shared finance app. Users own or belon
 | Path | Contents |
 | --- | --- |
 | `Backend/SharedKernel` | Shared primitives (`Entity`, `AuditableEntity`, `Error`, `Result`) and general-purpose `Extensions`. |
-| `Backend/Core/Domain` | Entities, domain behavior, and domain errors. |
+| `Backend/Core/Domain` | Entities, domain behavior, domain services, and domain errors. |
 | `Backend/Core/Application` | Use cases (commands/queries), validators, DTOs, and abstractions. |
 | `Backend/External/Persistence` | EF Core context, configurations, migrations, repositories, views, and unit of work. |
 | `Backend/External/Infrastructure` | Authentication, token providers, hashing, and other technical services. |

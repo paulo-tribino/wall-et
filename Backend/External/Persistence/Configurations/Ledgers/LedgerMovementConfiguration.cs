@@ -1,11 +1,10 @@
 using Domain.Entities.Categories;
 using Domain.Entities.Ledgers;
-using Domain.Entities.Transactions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Persistence.Constants;
 
-namespace Persistence.Configurations.Transactions;
+namespace Persistence.Configurations.Ledgers;
 
 internal sealed class LedgerMovementConfiguration : IEntityTypeConfiguration<LedgerMovement>
 {
@@ -24,12 +23,6 @@ internal sealed class LedgerMovementConfiguration : IEntityTypeConfiguration<Led
             .HasOne<Ledger>()
             .WithMany()
             .HasForeignKey(movement => movement.LedgerId)
-            .OnDelete(DeleteBehavior.Restrict);
-
-        builder
-            .HasOne<Transaction>()
-            .WithMany()
-            .HasForeignKey(movement => movement.TransactionId)
             .OnDelete(DeleteBehavior.Restrict);
 
         builder

@@ -26,7 +26,7 @@ var ledger = new Ledger(
 - In endpoints, leave a blank line between `SendAsync` and `if (result.IsFailure)`.
 - Leave a blank line before the final `return`.
 - Use guard clauses with early returns instead of `else` chains. Always use braces.
-- Use a ternary only to choose between two short results.
+- Do not use ternaries; use early returns.
 
 ## Naming
 
@@ -38,6 +38,7 @@ var ledger = new Ledger(
 - Files and types: `{Operation}Command.cs`, `{Operation}Command.Validator.cs`, `{Operation}CommandHandler.cs` (same for queries); `{Operation}.cs` and `{Operation}.Request.cs` for endpoints.
 - The endpoint's private handler is `HandleAsync`, and its `HttpContext` parameter is `context`. Some user endpoints use older names.
 - Positional record properties use PascalCase (`ActorId`). Some older records use camelCase; do not copy it, and do not rename it as part of unrelated work.
+- Name repository methods so they explain themselves; do not add XML summaries to repository interfaces.
 - Async methods end in `Async` and take `CancellationToken cancellationToken` last, unless a `params` argument must follow it.
 - Types are `internal sealed` unless another assembly needs them.
 
@@ -63,7 +64,7 @@ Constants and static fields, instance fields, constructors, properties, public m
 - Locking commands: begin the locked transaction, check the actor, load, call the domain method, `CommitAsync`. Without a lock, save through `IUnitOfWork.SaveChangesAsync`.
 - Lock keys come from a static `{Concept}Lock.GetKey` in `Application/Locks`.
 - Views compose private `IQueryable` helpers (`ActiveLedgers`, `ToLedgerDtos`). Use query syntax for joins, with each clause keyword on its own line.
-- Share a repeated validation rule through a rule-builder extension (`ValidPageSize`).
+- Share a repeated validation rule through a rule-builder extension in `Application/Extensions/ValidationExtensions.cs` (`ValidPageSize`).
 - Map expected database constraint violations in an `IConstraintErrorMapper`, using named index constants, not in handlers.
 
 ## Code quality

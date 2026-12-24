@@ -32,12 +32,7 @@ public sealed class UserTests
     public void UpdateProfile_UpdatesFieldsAndAudit_WhenCalled()
     {
         // Arrange
-        var user = User.Create(
-            "Name",
-            "username",
-            "user@example.com",
-            "hash",
-            null);
+        var user = UserFixture.CreateUser();
 
         var actorId = Guid.NewGuid();
 
@@ -60,12 +55,7 @@ public sealed class UserTests
     public void UpdatePassword_UpdatesHashAndAudit_WhenCalled()
     {
         // Arrange
-        var user = User.Create(
-            "Name",
-            "username",
-            "user@example.com",
-            "hash",
-            null);
+        var user = UserFixture.CreateUser();
 
         var actorId = Guid.NewGuid();
 
@@ -84,12 +74,7 @@ public sealed class UserTests
     public void Delete_RecordsDeletionAudit_WhenCalled()
     {
         // Arrange
-        var user = User.Create(
-            "Name",
-            "username",
-            "user@example.com",
-            "hash",
-            null);
+        var user = UserFixture.CreateUser();
 
         var actorId = Guid.NewGuid();
 

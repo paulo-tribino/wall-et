@@ -44,6 +44,8 @@ public static class DependencyInjection
         services.AddTransient<IUserRepository, UserRepository>();
         services.AddTransient<IRefreshTokenRepository, RefreshTokenRepository>();
         services.AddTransient<ILedgerRepository, LedgerRepository>();
+        services.AddTransient<ITransactionRepository, TransactionRepository>();
+        services.AddTransient<ICategoryRepository, CategoryRepository>();
 
         return services;
     }
@@ -52,6 +54,7 @@ public static class DependencyInjection
     {
         services.AddTransient<IUserView, UserView>();
         services.AddTransient<ILedgerView, LedgerView>();
+        services.AddTransient<ILedgerTransactionView, LedgerTransactionView>();
 
         return services;
     }

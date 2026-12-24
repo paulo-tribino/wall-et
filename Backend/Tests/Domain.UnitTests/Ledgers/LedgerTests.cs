@@ -2,6 +2,7 @@ using Domain.Constants;
 using Domain.Entities.Ledgers;
 using Domain.Enums;
 using Domain.Errors.Ledgers;
+using Domain.Errors.Transactions;
 using SharedKernel;
 
 namespace Domain.UnitTests.Ledgers;
@@ -14,11 +15,7 @@ public sealed class LedgerTests
         // Arrange
         var creatorId = Guid.NewGuid();
         var actorId = Guid.NewGuid();
-        var ledger = Ledger.Create(
-            "Original",
-            null,
-            "EUR",
-            creatorId).Value!;
+        var ledger = LedgerFixture.CreateLedger(creatorId, "Original");
 
         ledger.AddMember(
             actorId,
@@ -50,11 +47,7 @@ public sealed class LedgerTests
     {
         // Arrange
         var ownerId = Guid.NewGuid();
-        var ledger = Ledger.Create(
-            "Original",
-            "Description",
-            "EUR",
-            ownerId).Value!;
+        var ledger = LedgerFixture.CreateLedger(ownerId, "Original", "Description");
 
         // Act
         var result = ledger.Update(
@@ -81,11 +74,7 @@ public sealed class LedgerTests
     {
         // Arrange
         var ownerId = Guid.NewGuid();
-        var ledger = Ledger.Create(
-            "Original",
-            "Original description",
-            "EUR",
-            ownerId).Value!;
+        var ledger = LedgerFixture.CreateLedger(ownerId, "Original", "Original description");
 
         // Act
         var result = ledger.Update(
@@ -108,11 +97,7 @@ public sealed class LedgerTests
     {
         // Arrange
         var ownerId = Guid.NewGuid();
-        var ledger = Ledger.Create(
-            "Original",
-            null,
-            "EUR",
-            ownerId).Value!;
+        var ledger = LedgerFixture.CreateLedger(ownerId, "Original");
 
         // Act
         var invalidName = ledger.Update(
@@ -145,11 +130,7 @@ public sealed class LedgerTests
         // Arrange
         var creatorId = Guid.NewGuid();
         var actorId = Guid.NewGuid();
-        var ledger = Ledger.Create(
-            "Ledger",
-            null,
-            "EUR",
-            creatorId).Value!;
+        var ledger = LedgerFixture.CreateLedger(creatorId);
 
         ledger.AddMember(
             actorId,
@@ -179,11 +160,7 @@ public sealed class LedgerTests
         // Arrange
         var ownerId = Guid.NewGuid();
         var actorId = Guid.NewGuid();
-        var ledger = Ledger.Create(
-            "Original",
-            null,
-            "EUR",
-            ownerId).Value!;
+        var ledger = LedgerFixture.CreateLedger(ownerId, "Original");
 
         var target = ledger.AddMember(
             Guid.NewGuid(),
@@ -240,11 +217,7 @@ public sealed class LedgerTests
     {
         // Arrange
         var actorId = Guid.NewGuid();
-        var ledger = Ledger.Create(
-            "Ledger",
-            null,
-            "EUR",
-            actorId).Value!;
+        var ledger = LedgerFixture.CreateLedger(actorId);
 
         var actor = ledger.Members.Single();
 
@@ -285,11 +258,7 @@ public sealed class LedgerTests
     {
         // Arrange
         var ownerId = Guid.NewGuid();
-        var ledger = Ledger.Create(
-            "Ledger",
-            null,
-            "EUR",
-            ownerId).Value!;
+        var ledger = LedgerFixture.CreateLedger(ownerId);
 
         var member = ledger.AddMember(
             Guid.NewGuid(),
@@ -317,11 +286,7 @@ public sealed class LedgerTests
     {
         // Arrange
         var actorId = Guid.NewGuid();
-        var ledger = Ledger.Create(
-            "Ledger",
-            null,
-            "EUR",
-            actorId).Value!;
+        var ledger = LedgerFixture.CreateLedger(actorId);
 
         var member = role == LedgerRole.Owner
             ? ledger.Members.Single()
@@ -357,11 +322,7 @@ public sealed class LedgerTests
     {
         // Arrange
         var ownerId = Guid.NewGuid();
-        var ledger = Ledger.Create(
-            "Ledger",
-            null,
-            "EUR",
-            ownerId).Value!;
+        var ledger = LedgerFixture.CreateLedger(ownerId);
 
         var removed = ledger.AddMember(
             Guid.NewGuid(),
@@ -389,11 +350,7 @@ public sealed class LedgerTests
     {
         // Arrange
         var ownerId = Guid.NewGuid();
-        var ledger = Ledger.Create(
-            "Ledger",
-            null,
-            "EUR",
-            ownerId).Value!;
+        var ledger = LedgerFixture.CreateLedger(ownerId);
 
         // Act
         var result = ledger.AddMember(
@@ -415,11 +372,7 @@ public sealed class LedgerTests
         // Arrange
         var ownerId = Guid.NewGuid();
         var actorId = Guid.NewGuid();
-        var ledger = Ledger.Create(
-            "Ledger",
-            null,
-            "EUR",
-            ownerId).Value!;
+        var ledger = LedgerFixture.CreateLedger(ownerId);
 
         if (isMember)
         {
@@ -449,11 +402,7 @@ public sealed class LedgerTests
         // Arrange
         var ownerId = Guid.NewGuid();
         var userId = Guid.NewGuid();
-        var ledger = Ledger.Create(
-            "Ledger",
-            null,
-            "EUR",
-            ownerId).Value!;
+        var ledger = LedgerFixture.CreateLedger(ownerId);
 
         // Act
         var result = ledger.AddMember(
@@ -478,11 +427,7 @@ public sealed class LedgerTests
     {
         // Arrange
         var userId = Guid.NewGuid();
-        var ledger = Ledger.Create(
-            "Ledger",
-            null,
-            "EUR",
-            userId).Value!;
+        var ledger = LedgerFixture.CreateLedger(userId);
 
         var departing = ledger.Members.Single();
 
@@ -507,11 +452,7 @@ public sealed class LedgerTests
     {
         // Arrange
         var userId = Guid.NewGuid();
-        var ledger = Ledger.Create(
-            "Ledger",
-            null,
-            "EUR",
-            userId).Value!;
+        var ledger = LedgerFixture.CreateLedger(userId);
 
         var departing = ledger.Members.Single();
 
@@ -561,11 +502,7 @@ public sealed class LedgerTests
     {
         // Arrange
         var userId = Guid.NewGuid();
-        var ledger = Ledger.Create(
-            "Ledger",
-            null,
-            "EUR",
-            userId).Value!;
+        var ledger = LedgerFixture.CreateLedger(userId);
 
         var departing = ledger.Members.Single();
 
@@ -584,11 +521,7 @@ public sealed class LedgerTests
     {
         // Arrange
         var userId = Guid.NewGuid();
-        var ledger = Ledger.Create(
-            "Ledger",
-            null,
-            "EUR",
-            userId).Value!;
+        var ledger = LedgerFixture.CreateLedger(userId);
 
         var departing = ledger.Members.Single();
 
@@ -613,11 +546,7 @@ public sealed class LedgerTests
     public void RemoveMemberForAccountDeletion_ReturnsNotFound_WhenUserIsNotActiveMember()
     {
         // Arrange
-        var ledger = Ledger.Create(
-            "Ledger",
-            null,
-            "EUR",
-            Guid.NewGuid()).Value!;
+        var ledger = LedgerFixture.CreateLedger(Guid.NewGuid());
 
         // Act
         var result = ledger.RemoveMemberForAccountDeletion(Guid.NewGuid());
@@ -752,6 +681,145 @@ public sealed class LedgerTests
         // Assert
         Assert.True(result.IsFailure);
         Assert.Equal(LedgerErrors.InvalidCurrency, result.Error);
+    }
+
+    [Theory]
+    [InlineData(LedgerRole.Owner)]
+    [InlineData(LedgerRole.Member)]
+    public void EnsureCanRecord_ReturnsSuccess_WhenActorIsActiveMember(LedgerRole role)
+    {
+        // Arrange
+        var actorId = Guid.NewGuid();
+        var ledger = LedgerFixture.CreateLedgerFor(actorId, role);
+
+        // Act
+        var result = ledger.EnsureCanRecord(actorId);
+
+        // Assert
+        Assert.True(result.IsSuccess);
+    }
+
+    [Fact]
+    public void EnsureCanRecord_ReturnsNotFound_WhenActorIsNotActiveMember()
+    {
+        // Arrange
+        var formerMemberId = Guid.NewGuid();
+        var ledger = LedgerFixture.CreateLedgerFor(formerMemberId, LedgerRole.Member);
+
+        ledger.RemoveMemberForAccountDeletion(formerMemberId);
+
+        // Act
+        var nonmember = ledger.EnsureCanRecord(Guid.NewGuid());
+        var formerMember = ledger.EnsureCanRecord(formerMemberId);
+
+        // Assert
+        Assert.True(nonmember.IsFailure);
+        Assert.Equal(LedgerErrors.NotFound, nonmember.Error);
+        Assert.True(formerMember.IsFailure);
+        Assert.Equal(LedgerErrors.NotFound, formerMember.Error);
+    }
+
+    [Fact]
+    public void EnsureCanRecord_ReturnsNotFound_WhenLedgerIsDeleted()
+    {
+        // Arrange
+        var ownerId = Guid.NewGuid();
+        var ledger = LedgerFixture.CreateLedgerFor(ownerId, LedgerRole.Owner);
+
+        ledger.Delete(ownerId);
+
+        // Act
+        var result = ledger.EnsureCanRecord(ownerId);
+
+        // Assert
+        Assert.True(result.IsFailure);
+        Assert.Equal(LedgerErrors.NotFound, result.Error);
+    }
+
+    [Fact]
+    public void EnsureCanChangeMovement_ReturnsSuccess_WhenActorIsOwner()
+    {
+        // Arrange
+        var ownerId = Guid.NewGuid();
+        var ledger = LedgerFixture.CreateLedgerFor(ownerId, LedgerRole.Owner);
+
+        // Act
+        var otherCreator = ledger.EnsureCanChangeMovement(ownerId, Guid.NewGuid());
+        var unknownCreator = ledger.EnsureCanChangeMovement(ownerId, null);
+
+        // Assert
+        Assert.True(otherCreator.IsSuccess);
+        Assert.True(unknownCreator.IsSuccess);
+    }
+
+    [Fact]
+    public void EnsureCanChangeMovement_ReturnsSuccess_WhenMemberIsCreator()
+    {
+        // Arrange
+        var memberId = Guid.NewGuid();
+        var ledger = LedgerFixture.CreateLedgerFor(memberId, LedgerRole.Member);
+
+        // Act
+        var result = ledger.EnsureCanChangeMovement(memberId, memberId);
+
+        // Assert
+        Assert.True(result.IsSuccess);
+    }
+
+    [Fact]
+    public void EnsureCanChangeMovement_ReturnsForbidden_WhenMemberIsNotCreator()
+    {
+        // Arrange
+        var memberId = Guid.NewGuid();
+        var ledger = LedgerFixture.CreateLedgerFor(memberId, LedgerRole.Member);
+
+        // Act
+        var otherCreator = ledger.EnsureCanChangeMovement(memberId, Guid.NewGuid());
+        var unknownCreator = ledger.EnsureCanChangeMovement(memberId, null);
+
+        // Assert
+        Assert.True(otherCreator.IsFailure);
+        Assert.Equal(TransactionErrors.Forbidden, otherCreator.Error);
+        Assert.True(unknownCreator.IsFailure);
+        Assert.Equal(TransactionErrors.Forbidden, unknownCreator.Error);
+    }
+
+    [Fact]
+    public void EnsureCanChangeMovement_ReturnsNotFound_WhenCreatorIsNotActiveMember()
+    {
+        // Arrange
+        var formerMemberId = Guid.NewGuid();
+        var nonmemberId = Guid.NewGuid();
+        var ledger = LedgerFixture.CreateLedgerFor(formerMemberId, LedgerRole.Member);
+
+        ledger.RemoveMemberForAccountDeletion(formerMemberId);
+
+        // Act
+        var formerMember = ledger.EnsureCanChangeMovement(formerMemberId, formerMemberId);
+        var nonmember = ledger.EnsureCanChangeMovement(nonmemberId, nonmemberId);
+
+        // Assert
+        Assert.True(formerMember.IsFailure);
+        Assert.Equal(LedgerErrors.NotFound, formerMember.Error);
+        Assert.True(nonmember.IsFailure);
+        Assert.Equal(LedgerErrors.NotFound, nonmember.Error);
+    }
+
+    [Fact]
+    public void EnsureCanChangeMovement_ReturnsNotFound_WhenLedgerIsDeleted()
+    {
+        // Arrange
+        var ownerId = Guid.NewGuid();
+        var ledger = LedgerFixture.CreateLedgerFor(ownerId, LedgerRole.Owner);
+
+        ledger.Delete(ownerId);
+
+        // Act
+        var result = ledger.EnsureCanChangeMovement(ownerId, ownerId);
+
+        // Assert
+        Assert.True(result.IsFailure);
+        Assert.Equal(LedgerErrors.NotFound, result.Error);
     }
 
     private static void SetCreatedAt(AuditableEntity entity, DateTime createdAt)

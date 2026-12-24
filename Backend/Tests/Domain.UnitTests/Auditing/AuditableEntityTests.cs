@@ -1,7 +1,8 @@
 using Domain.Entities.Categories;
 using Domain.Entities.Ledgers;
-using Domain.Entities.Transactions;
 using Domain.Enums;
+using Domain.UnitTests.Ledgers;
+using Domain.UnitTests.Transactions;
 using SharedKernel;
 
 namespace Domain.UnitTests.Auditing;
@@ -45,17 +46,9 @@ public sealed class AuditableEntityTests
         // Arrange
         var actorId = Guid.NewGuid();
 
-        var ledger = Ledger.Create(
-            "Ledger",
-            null,
-            "EUR",
-            actorId).Value!;
+        var ledger = LedgerFixture.CreateLedger(actorId);
 
-        var transaction = Transaction.Create(
-            "Transaction",
-            1,
-            DateTime.UtcNow,
-            actorId).Value!;
+        var transaction = TransactionFixture.CreateTransaction(actorId);
 
         var entities = new Entity[]
         {

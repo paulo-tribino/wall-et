@@ -23,10 +23,30 @@ internal sealed class TransactionConfiguration : IEntityTypeConfiguration<Transa
 
         builder
             .Property(transaction => transaction.Amount)
-            .HasPrecision(19, 4);
+            .HasPrecision(FinancialAmountLimits.Precision, FinancialAmountLimits.Scale);
 
         builder
             .Property(transaction => transaction.OccurredAt)
             .HasColumnType(ColumnTypes.TimestampWithTimeZone);
+
+        builder
+            .HasMany(transaction => transaction.LedgerMovements)
+            .WithOne()
+            .HasForeignKey(movement => movement.TransactionId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder
+            .Navigation(transaction => transaction.LedgerMovements)
+            .UsePropertyAccessMode(PropertyAccessMode.Field);
+
+        builder
+            .HasMany(transaction => transaction.GoalMovements)
+            .WithOne()
+            .HasForeignKey(movement => movement.TransactionId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder
+            .Navigation(transaction => transaction.GoalMovements)
+            .UsePropertyAccessMode(PropertyAccessMode.Field);
     }
 }

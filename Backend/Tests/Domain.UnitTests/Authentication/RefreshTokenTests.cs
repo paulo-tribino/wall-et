@@ -38,11 +38,7 @@ public sealed class RefreshTokenTests
     {
         // Arrange
         var createdAt = DateTime.UtcNow;
-        var token = RefreshToken.CreateSession(
-            Guid.NewGuid(),
-            "hash",
-            createdAt,
-            createdAt.AddDays(1));
+        var token = RefreshTokenFixture.CreateSession(createdAt);
 
         var rotatedAt = createdAt.AddHours(1);
 
@@ -70,11 +66,7 @@ public sealed class RefreshTokenTests
     {
         // Arrange
         var createdAt = DateTime.UtcNow;
-        var token = RefreshToken.CreateSession(
-            Guid.NewGuid(),
-            "hash",
-            createdAt,
-            createdAt.AddDays(1));
+        var token = RefreshTokenFixture.CreateSession(createdAt);
 
         token.Revoke(createdAt);
 
@@ -96,11 +88,7 @@ public sealed class RefreshTokenTests
         var createdAt = DateTime.UtcNow;
         var expiresAt = createdAt.AddDays(1);
 
-        var token = RefreshToken.CreateSession(
-            Guid.NewGuid(),
-            "hash",
-            createdAt,
-            expiresAt);
+        var token = RefreshTokenFixture.CreateSession(createdAt);
 
         // Act
         var result = token.Rotate(
@@ -119,11 +107,7 @@ public sealed class RefreshTokenTests
     {
         // Arrange
         var createdAt = DateTime.UtcNow;
-        var token = RefreshToken.CreateSession(
-            Guid.NewGuid(),
-            "hash",
-            createdAt,
-            createdAt.AddDays(1));
+        var token = RefreshTokenFixture.CreateSession(createdAt);
 
         token.Revoke(createdAt);
 

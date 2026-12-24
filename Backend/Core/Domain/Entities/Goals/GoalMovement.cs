@@ -1,5 +1,6 @@
 using Domain.Enums;
 using Domain.Errors.Goals;
+using Domain.Extensions;
 using SharedKernel;
 
 namespace Domain.Entities.Goals;
@@ -54,5 +55,17 @@ public sealed class GoalMovement : Entity
         movement.SetCreated(userId);
 
         return Result.Success(movement);
+    }
+
+    internal void InvertType(Guid? userId)
+    {
+        Type = Type.Invert();
+
+        SetUpdated(userId);
+    }
+
+    internal void Delete(Guid? userId)
+    {
+        SetDeleted(userId);
     }
 }

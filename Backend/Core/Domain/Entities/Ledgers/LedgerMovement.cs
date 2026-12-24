@@ -1,5 +1,6 @@
 using Domain.Enums;
 using Domain.Errors.Ledgers;
+using Domain.Extensions;
 using SharedKernel;
 
 namespace Domain.Entities.Ledgers;
@@ -54,5 +55,24 @@ public sealed class LedgerMovement : Entity
         movement.SetCreated(userId);
 
         return Result.Success(movement);
+    }
+
+    internal void InvertType(Guid? userId)
+    {
+        Type = Type.Invert();
+
+        SetUpdated(userId);
+    }
+
+    internal void ChangeCategory(Guid? categoryId, Guid? userId)
+    {
+        CategoryId = categoryId;
+
+        SetUpdated(userId);
+    }
+
+    internal void Delete(Guid? userId)
+    {
+        SetDeleted(userId);
     }
 }

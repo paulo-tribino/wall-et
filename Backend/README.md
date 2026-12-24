@@ -18,7 +18,7 @@ Package versions are managed centrally in `Directory.Packages.props`.
 | Project | Responsibility | References |
 | --- | --- | --- |
 | `SharedKernel` | Shared primitives: `Entity`, `AuditableEntity`, `Error`, `Result`, and general-purpose extensions. | None |
-| `Core/Domain` | Entities, domain behavior, and domain errors. | SharedKernel |
+| `Core/Domain` | Entities, domain behavior, domain services, and domain errors. | SharedKernel |
 | `Core/Application` | Use cases (commands and queries), validators, DTOs, and abstractions for repositories, views, and services. | Domain |
 | `External/Persistence` | EF Core context, configurations, migrations, repositories, views, and unit of work. | Application |
 | `External/Infrastructure` | Authentication, JWT and refresh-token providers, and password hashing. | Application |
@@ -106,8 +106,10 @@ The Scalar reference is the authoritative description of requests and responses.
 | | `GET /api/ledgers/{ledgerId}/members` | Authenticated |
 | | `DELETE /api/ledgers/{ledgerId}/members/{memberId}` | Authenticated |
 | | `PUT /api/ledgers/{ledgerId}/members/{memberId}/role` | Authenticated |
+| Ledger transactions | `GET`, `POST /api/ledgers/{ledgerId}/transactions` | Authenticated |
+| | `GET`, `PUT`, `DELETE /api/ledgers/{ledgerId}/transactions/{transactionId}` | Authenticated |
 
-Ledger routes are scoped to the caller's active memberships. Only Owners can change a ledger or its members.
+Ledger routes are scoped to the caller's active memberships. Only Owners can change a ledger or its members. Any member can read and record its transactions.
 
 `GET /api/users`, `GET /api/ledgers`, and `GET /api/ledgers/{ledgerId}/members` return cursor pages with `items`, `pageSize`, `hasNextPage`, and `nextCursor`. Results are ordered by ID ascending. Optional query parameters:
 
@@ -115,6 +117,44 @@ Ledger routes are scoped to the caller's active memberships. Only Owners can cha
 - `cursor`: the previous response's `nextCursor`. Omit it for the first page; `nextCursor` is null on the last page.
 
 An invalid `pageSize` or `cursor` returns `400 Bad Request`.
+
+### Ledger transactions
+
+`POST` and `PUT` take the same body:
+
+```json
+{
+  "description": "Groceries",
+  "amount": 12.5,
+  "occurredAt": "2026-01-31T18:30:00Z",
+  "type": 1,
+  "categoryId": null
+}
+```
+
+- `type` is a number: `0` Inflow, `1` Outflow.
+- `occurredAt` must be UTC, with the `Z` suffix, after `0001-01-01` and before `9999-12-31`.
+- `amount` must be positive and is never rounded: at most 15 integer digits and four decimal places.
+- `categoryId` is optional and must be a system category or one of this ledger. `PUT` also accepts the current category if it has since been deleted.
+
+`POST` returns `201 Created` with the transaction ID. It has no idempotency key, so retrying after a lost response can record a duplicate. `PUT` and `DELETE` return `204 No Content`.
+
+`GET /api/ledgers/{ledgerId}/transactions` pages like the lists above, but orders by `occurredAt`, newest first, then by ID descending. Its `cursor` must be a transaction of that ledger. If that transaction's date changes between requests, the next page can skip or repeat items.
+
+Owners can change or delete any transaction in the ledger; Members only those they recorded in it. A transaction can be shared with other ledgers and goals:
+
+- Changes to `description`, `amount`, and `occurredAt` apply everywhere it is used.
+- Changing `type` flips the type of all its other movements.
+- The category belongs to this ledger only, and `PUT` without `categoryId` clears it.
+- `DELETE` removes the transaction everywhere. Repeating it returns `404`.
+- Deleting, or changing anything but the category, requires the same rights in every affected ledger that is not deleted.
+
+| Status | Cause |
+| --- | --- |
+| `400` | Invalid field, category, `pageSize`, or `cursor` |
+| `401` | Missing or invalid token, or deleted user |
+| `403` | No right to change the transaction, in this or another affected ledger |
+| `404` | Unknown or deleted ledger or transaction, or the caller is not a member |
 
 ## Database and migrations
 

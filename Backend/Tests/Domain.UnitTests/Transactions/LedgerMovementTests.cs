@@ -1,5 +1,4 @@
 using Domain.Entities.Ledgers;
-using Domain.Entities.Transactions;
 using Domain.Enums;
 using Domain.Errors.Ledgers;
 
@@ -12,11 +11,7 @@ public sealed class LedgerMovementTests
     {
         // Arrange
         var actorId = Guid.NewGuid();
-        var transaction = Transaction.Create(
-            "Transfer",
-            123.4567m,
-            DateTime.UtcNow,
-            actorId).Value!;
+        var transaction = TransactionFixture.CreateTransaction(actorId);
 
         var firstLedgerId = Guid.NewGuid();
         var secondLedgerId = Guid.NewGuid();

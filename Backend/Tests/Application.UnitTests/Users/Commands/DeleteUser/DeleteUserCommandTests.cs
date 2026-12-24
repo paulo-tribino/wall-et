@@ -1,6 +1,7 @@
 ﻿using Application.Abstractions.Database;
 using Application.Abstractions.Repositories;
 using Application.Locks;
+using Application.UnitTests.Ledgers;
 using Application.UseCases.Users.Commands.DeleteUser;
 using Domain.Entities.Ledgers;
 using Domain.Errors.Ledgers;
@@ -62,17 +63,9 @@ public sealed class DeleteUserCommandTests
         var cancellationToken = TestContext.Current.CancellationToken;
         var user = UserFixture.CreateUser();
 
-        var first = Ledger.Create(
-            "First",
-            null,
-            "EUR",
-            user.Id).Value!;
+        var first = LedgerFixture.CreateLedger(user.Id, "First");
 
-        var second = Ledger.Create(
-            "Second",
-            null,
-            "EUR",
-            user.Id).Value!;
+        var second = LedgerFixture.CreateLedger(user.Id, "Second");
 
         // Discovered before locking, but no longer returned by the read that follows.
         var endedLedgerId = Guid.NewGuid();
@@ -108,11 +101,7 @@ public sealed class DeleteUserCommandTests
         var user = UserFixture.CreateUser();
 
         // The departing user is not a member, so the ledger rejects the removal.
-        var ledger = Ledger.Create(
-            "Ledger",
-            null,
-            "EUR",
-            Guid.NewGuid()).Value!;
+        var ledger = LedgerFixture.CreateLedger(Guid.NewGuid());
 
         _userRepository
             .GetByIdAsync(user.Id, cancellationToken)

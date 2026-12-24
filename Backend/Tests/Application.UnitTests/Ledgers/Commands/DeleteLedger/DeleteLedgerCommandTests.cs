@@ -2,7 +2,6 @@ using Application.Abstractions.Database;
 using Application.Abstractions.Repositories;
 using Application.Locks;
 using Application.UseCases.Ledgers.Commands.DeleteLedger;
-using Domain.Entities.Ledgers;
 using Domain.Enums;
 using Domain.Errors.Ledgers;
 using Domain.Errors.Users;
@@ -36,11 +35,7 @@ public sealed class DeleteLedgerCommandTests
     {
         // Arrange
         var cancellationToken = TestContext.Current.CancellationToken;
-        var ledger = Ledger.Create(
-            "Ledger",
-            null,
-            "EUR",
-            _actorId).Value!;
+        var ledger = LedgerFixture.CreateLedger(_actorId);
 
         _userRepository
             .ExistsByIdAsync(_actorId, cancellationToken)
@@ -118,17 +113,7 @@ public sealed class DeleteLedgerCommandTests
     {
         // Arrange
         var cancellationToken = TestContext.Current.CancellationToken;
-        var ownerId = Guid.NewGuid();
-        var ledger = Ledger.Create(
-            "Ledger",
-            null,
-            "EUR",
-            ownerId).Value!;
-
-        ledger.AddMember(
-            _actorId,
-            LedgerRole.Member,
-            ownerId);
+        var ledger = LedgerFixture.CreateLedgerFor(_actorId, LedgerRole.Member);
 
         _userRepository
             .ExistsByIdAsync(_actorId, cancellationToken)

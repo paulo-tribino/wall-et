@@ -19,12 +19,32 @@ internal sealed class LedgerRepository : ILedgerRepository
         await _context.Ledgers.AddAsync(ledger, cancellationToken);
     }
 
+    public async Task<bool> ExistsForUserAsync(
+        Guid ledgerId,
+        Guid userId,
+        CancellationToken cancellationToken)
+    {
+        return await ActiveLedgersForUser(userId)
+            .AnyAsync(ledger =>
+                    ledger.Id == ledgerId,
+                cancellationToken);
+    }
+
     public async Task<Ledger?> GetWithMembersAsync(Guid ledgerId, CancellationToken cancellationToken)
     {
         return await ActiveLedgersWithActiveMembers()
             .FirstOrDefaultAsync(ledger =>
                     ledger.Id == ledgerId,
                 cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<Ledger>> GetManyWithMembersAsync(
+        IReadOnlyCollection<Guid> ledgerIds,
+        CancellationToken cancellationToken)
+    {
+        return await ActiveLedgersWithActiveMembers()
+            .Where(ledger => ledgerIds.Contains(ledger.Id))
+            .ToListAsync(cancellationToken);
     }
 
     public async Task<IReadOnlyList<Ledger>> GetWithMembersForUserAsync(Guid userId,

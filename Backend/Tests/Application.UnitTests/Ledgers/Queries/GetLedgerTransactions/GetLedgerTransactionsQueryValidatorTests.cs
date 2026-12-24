@@ -1,0 +1,74 @@
+using Application.Dtos.Base;
+using Application.Errors;
+using Application.UseCases.Ledgers.Queries.GetLedgerTransactions;
+
+namespace Application.UnitTests.Ledgers.Queries.GetLedgerTransactions;
+
+public sealed class GetLedgerTransactionsQueryValidatorTests
+{
+    [Fact]
+    public void Validate_ReturnsError_WhenActorIdIsEmpty()
+    {
+        // Arrange
+        var request = new GetLedgerTransactionsQuery(Guid.NewGuid(), Guid.Empty);
+
+        // Act
+        var result = new GetLedgerTransactionsQueryValidator().Validate(request);
+
+        // Assert
+        var error = Assert.Single(result.Errors);
+        Assert.Equal(ValidationErrors.ActorIdRequired.Description, error.ErrorMessage);
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(100)]
+    public void Validate_Succeeds_WhenPageSizeIsWithinLimits(int pageSize)
+    {
+        // Arrange
+        var request = new GetLedgerTransactionsQuery(
+            Guid.NewGuid(),
+            Guid.NewGuid(),
+            pageSize);
+
+        // Act
+        var result = new GetLedgerTransactionsQueryValidator().Validate(request);
+
+        // Assert
+        Assert.True(result.IsValid);
+    }
+
+    [Fact]
+    public void Validate_ReturnsError_WhenPageSizeIsZero()
+    {
+        // Arrange
+        var request = new GetLedgerTransactionsQuery(
+            Guid.NewGuid(),
+            Guid.NewGuid(),
+            0);
+
+        // Act
+        var result = new GetLedgerTransactionsQueryValidator().Validate(request);
+
+        // Assert
+        var error = Assert.Single(result.Errors);
+        Assert.Equal(ValidationErrors.PageSizeOutOfRange.Description, error.ErrorMessage);
+    }
+
+    [Fact]
+    public void Validate_ReturnsError_WhenPageSizeExceedsMaximum()
+    {
+        // Arrange
+        var request = new GetLedgerTransactionsQuery(
+            Guid.NewGuid(),
+            Guid.NewGuid(),
+            101);
+
+        // Act
+        var result = new GetLedgerTransactionsQueryValidator().Validate(request);
+
+        // Assert
+        var error = Assert.Single(result.Errors);
+        Assert.Equal(ValidationErrors.PageSizeTooLarge(CursorPaging.MaximumPageSize).Description, error.ErrorMessage);
+    }
+}

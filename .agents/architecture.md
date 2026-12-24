@@ -5,7 +5,7 @@
 | Area | Responsibility |
 | --- | --- |
 | `SharedKernel` | Shared primitives such as audit/identity bases, `Error`, and `Result`. |
-| `Core/Domain` | Business entities, behavior, enums, and domain errors. Depends on SharedKernel. |
+| `Core/Domain` | Business entities, behavior, domain services, enums, and domain errors. Depends on SharedKernel. |
 | `Core/Application` | Feature-organized use cases, commands and queries, validation, DTOs, and interfaces for required services. Depends on Domain and SharedKernel. |
 | `External/Persistence` | EF Core/PostgreSQL context, configurations, migrations, repositories, read views, and unit of work. Implements application abstractions. |
 | `External/Infrastructure` | Technical service implementations, including password hashing, token providers, and authentication/authorization configuration. Implements application abstractions. |

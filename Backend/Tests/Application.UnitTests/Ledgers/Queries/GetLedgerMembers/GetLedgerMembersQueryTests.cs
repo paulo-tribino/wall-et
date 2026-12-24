@@ -13,6 +13,7 @@ namespace Application.UnitTests.Ledgers.Queries.GetLedgerMembers;
 public sealed class GetLedgerMembersQueryTests
 {
     private readonly IUserRepository _userRepository = Substitute.For<IUserRepository>();
+    private readonly ILedgerRepository _ledgerRepository = Substitute.For<ILedgerRepository>();
     private readonly ILedgerView _ledgerView = Substitute.For<ILedgerView>();
     private readonly Guid _actorId = Guid.NewGuid();
     private readonly Guid _ledgerId = Guid.NewGuid();
@@ -20,7 +21,10 @@ public sealed class GetLedgerMembersQueryTests
 
     public GetLedgerMembersQueryTests()
     {
-        _handler = new GetLedgerMembersQueryHandler(_userRepository, _ledgerView);
+        _handler = new GetLedgerMembersQueryHandler(
+            _userRepository,
+            _ledgerRepository,
+            _ledgerView);
     }
 
     [Theory]
@@ -30,13 +34,6 @@ public sealed class GetLedgerMembersQueryTests
     {
         // Arrange
         var cancellationToken = TestContext.Current.CancellationToken;
-        var ledger = new LedgerDto(
-            _ledgerId,
-            "Ledger",
-            null,
-            "EUR",
-            role);
-
         var members = new CursorPage<LedgerMemberDto>(
             [
                 new(
@@ -52,9 +49,9 @@ public sealed class GetLedgerMembersQueryTests
             .ExistsByIdAsync(_actorId, cancellationToken)
             .Returns(true);
 
-        _ledgerView
-            .GetForUserAsync(_ledgerId, _actorId, cancellationToken)
-            .Returns(ledger);
+        _ledgerRepository
+            .ExistsForUserAsync(_ledgerId, _actorId, cancellationToken)
+            .Returns(true);
 
         _ledgerView
             .GetMembersPageForUserAsync(
@@ -116,6 +113,7 @@ public sealed class GetLedgerMembersQueryTests
         // Assert
         Assert.True(result.IsFailure);
         Assert.Equal(UserErrors.NotFound, result.Error);
+        Assert.Empty(_ledgerRepository.ReceivedCalls());
         Assert.Empty(_ledgerView.ReceivedCalls());
     }
 }

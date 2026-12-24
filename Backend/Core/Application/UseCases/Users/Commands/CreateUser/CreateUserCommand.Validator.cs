@@ -1,4 +1,5 @@
 using Application.Errors;
+using Application.Extensions;
 using Domain.Constants;
 using FluentValidation;
 
@@ -9,14 +10,17 @@ internal sealed class CreateUserCommandValidator : AbstractValidator<CreateUserC
     public CreateUserCommandValidator()
     {
         RuleFor(command => command.name)
-            .NotEmpty().WithMessage(UserValidationErrors.NameRequired.Description);
+            .NotEmpty().WithMessage(UserValidationErrors.NameRequired.Description)
+            .WithoutNullCharacter();
 
         RuleFor(command => command.username)
-            .NotEmpty().WithMessage(UserValidationErrors.UsernameRequired.Description);
+            .NotEmpty().WithMessage(UserValidationErrors.UsernameRequired.Description)
+            .WithoutNullCharacter();
 
         RuleFor(command => command.email)
             .NotEmpty().WithMessage(UserValidationErrors.EmailRequired.Description)
-            .EmailAddress().WithMessage(UserValidationErrors.EmailInvalid.Description);
+            .EmailAddress().WithMessage(UserValidationErrors.EmailInvalid.Description)
+            .WithoutNullCharacter();
 
         RuleFor(command => command.password)
             .NotEmpty().WithMessage(UserValidationErrors.PasswordRequired.Description)
